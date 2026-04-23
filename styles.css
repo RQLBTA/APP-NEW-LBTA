@@ -1,0 +1,2399 @@
+:root{
+  --bg:#0b1320;--panel:#0f172a;--line:#1f2a3b;--fg:#e7eef7;--muted:#9fb3c8;
+  --accent:#22c55e;--accent2:#14b8a6;--ok:#16a34a;--danger:#ef4444;--card:#0e1a2c;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:var(--bg);color:var(--fg)}
+.hidden{display:none}
+
+.login{position:fixed;inset:0}
+.login .bg{position:absolute;inset:0;background:url('camion.jpg') center/cover no-repeat;filter:brightness(.6)}
+.login .overlay{position:absolute;inset:0;background:radial-gradient(transparent,rgba(0,0,0,.45))}
+.panel{position:relative;margin:12vh auto 0;width:min(760px,92vw);background:rgba(8,16,28,.88);border:1px solid var(--line);border-radius:14px;padding:16px 18px;box-shadow:0 20px 40px rgba(0,0,0,.35)}
+.panel h1{margin:.2rem 0 .8rem 0;font-size:1.25rem}
+.row{display:flex;gap:.6rem;align-items:center;flex-wrap:wrap}
+.row>.col{flex:1;min-width:240px}
+.line{display:flex;justify-content:space-between;align-items:center;margin-top:.6rem;gap:.6rem;flex-wrap:wrap}
+.err{color:#ffb4b4;min-height:1.2rem;margin-top:.35rem}
+input,select{background:#0b1b2c;border:1px solid #334155;border-radius:.6rem;color:var(--fg);padding:.6rem .7rem;width:100%}
+.btn{appearance:none;border-radius:.7rem;border:1px solid #334155;padding:.6rem .9rem;background:#0b1b2c;color:#fff;cursor:pointer;white-space:nowrap}
+.btn.primary{background:var(--accent2);border-color:transparent;color:#05251f;font-weight:800}
+.btn.danger{background:var(--danger);border-color:transparent;color:#330b0b;font-weight:800}
+.badge{padding:.25rem .55rem;border:1px solid #334155;border-radius:999px;color:#cfe2f8;font-size:.85rem}
+
+.topbar{position:sticky;top:0;z-index:5;background:linear-gradient(180deg,#0f172a,rgba(15,23,42,.7));border-bottom:1px solid var(--line);padding:.6rem .9rem;display:flex;align-items:center;gap:.8rem}
+.title{display:flex;align-items:center;gap:1rem;font-weight:800}
+.clock{font-weight:900;letter-spacing:.6px;margin-left:auto;margin-right:auto}
+nav.right{display:flex;gap:.45rem;margin-left:auto}
+.tab{border:1px solid #334155;border-radius:999px;background:#0b1b2c;color:#fff;padding:.4rem .8rem}
+.tab.active{background:var(--accent);border-color:var(--accent);color:#062b17;font-weight:900}
+
+.layout{display:grid;grid-template-columns:380px 1fr;gap:1rem;padding:1rem}
+@media(max-width:1200px){.layout{grid-template-columns:1fr}}
+.side .card,.content .card{background:#0b1524;border:1px solid var(--line);border-radius:16px;padding:1rem;margin-bottom:1rem}
+
+.zones{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:.9rem}
+.zone-card{background:var(--card);border:1px solid #243247;border-radius:16px;padding:1rem;min-height:140px;display:flex;flex-direction:column;gap:.45rem}
+.zone-card.good{background:#0b1e14;border-color:#14532d}
+.zone-card.busy{background:#220b0e;border-color:#6b1d1d}
+.count{font-size:2rem;font-weight:900;line-height:1}
+.small{font-size:.9rem;color:#c0cedc}
+.file{padding:.45rem;background:#0b1b2c;border:1px dashed #334155;border-radius:.6rem}
+
+#planWrap{background:#0a1422;border:1px solid var(--line);border-radius:16px;padding:1rem;min-height:740px}
+#planSvg{width:100%;height:720px}
+#planSvg rect[data-zone]{cursor:pointer;transition:fill .2s}
+
+/* Maintenance: widen central panel */
+.maint-wide .content{grid-column:1/-1}
+.maint-wide #viewMaint .card{max-width:1200px;margin-inline:auto}
+
+/* Image modal */
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.7);display:flex;align-items:center;justify-content:center}
+.modal img{max-width:92vw;max-height:92vh;border:1px solid #334155;border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+
+.modal.hidden{display:none!important}
+
+/* ================= LBTA Theme 2025 (glass + mint) — HOTFIX (CSS only) ================= */
+:root{
+  --bg:#0b121a; --text:#eaf1fb; --muted:#a7b8cd;
+  --panel:#0f172a99; --panel-solid:#0f172a;
+  --surface:#121a29; --border:#223244;
+  --accent:#18d3b0; --accent-600:#10bda0; --accent-700:#0ea58b;
+  --danger:#ef3d48; --ok:#1ec38d; --chip:#0b1623;
+  --r-lg:18px; --r-md:14px; --r-sm:10px;
+}
+body{
+  background: radial-gradient(1100px 680px at 12% -8%, #112335 0%, #0b121a 48%, #0a0f15 100%);
+  color:var(--text);
+}
+header{
+  background:linear-gradient(180deg, rgba(18,28,43,.88), rgba(18,28,43,.58));
+  backdrop-filter: blur(10px);
+  border-bottom:1px solid var(--border);
+}
+.chip{ background: rgba(255,255,255,.04); border:1px solid var(--border); border-radius:999px; color:var(--muted); }
+.tabs button{ background:#0c141f; border:1px solid var(--border); color:var(--text); border-radius:999px; }
+.tabs button.active{ background:var(--accent); color:#05251f; border-color:transparent; font-weight:800; }
+button{ background:linear-gradient(180deg, rgba(255,255,255,.05), rgba(255,255,255,.02)); border:1px solid var(--border); color:var(--text); border-radius:12px; padding:.62rem .9rem; }
+button.primary{ background:linear-gradient(180deg, var(--accent), var(--accent-600)); color:#05251f; border-color:transparent; font-weight:800; }
+button.danger, #btnLogout, .logout-btn{ background:linear-gradient(180deg, #ff5964, var(--danger)) !important; color:#2b0a0d !important; border-color:transparent !important; font-weight:800; }
+.card{ background: linear-gradient(180deg, #0f1a27, #0b131e); border:1px solid var(--border); border-radius: var(--r-md); }
+#login::before{
+  content:""; position:absolute; inset:0;
+  background:url('camion.jpg') center/cover no-repeat;
+  filter: blur(7px) brightness(.66) saturate(110%);
+  transform: scale(1.04);
+}
+
+
+/* Presence table */
+.tablewrap{overflow:auto;border:1px solid #334155;border-radius:.8rem}
+.table{display:grid;grid-template-columns: 1.2fr repeat(5, .6fr) 2fr .8fr; gap:1px; background:#334155}
+.table>div{background:#0b1b2c}
+.thead{display:contents}
+.thead>div{background:#0f1f33;font-weight:800;padding:.6rem .7rem;text-align:center}
+.tr{display:contents}
+.tr>.emp{padding:.55rem .7rem;font-weight:700}
+.tr>div{padding:.35rem .5rem;display:flex;align-items:center;justify-content:center}
+.tr input[type="text"]{width:100%}
+
+
+/* Wide mode: single-column full width content */
+.layout.wide{grid-template-columns:1fr}
+.layout.wide .content{max-width:unset}
+.layout.wide .card{width:100%}
+
+
+/* History presence table */
+.hist-table{border:1px solid #334155;border-radius:.8rem;overflow:auto}
+.hist-table table{border-collapse:collapse;width:100%}
+.hist-table th,.hist-table td{border:1px solid #334155;padding:.5rem .6rem;text-align:center}
+.hist-table th:first-child,.hist-table td:first-child{text-align:left}
+.hist-actions{display:flex;gap:.5rem;flex-wrap:wrap;margin:.5rem 0}
+
+
+/* === v33 Login polish (glassmorphism + alignment) === */
+.login-page, #viewLogin {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.login-card, .card.login, .auth-card {
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  background: rgba(15, 23, 42, 0.65); /* slate-900 @65% */
+  border: 1px solid rgba(148, 163, 184, 0.25); /* slate-400 */
+  border-radius: 1rem; /* 2xl look */
+  box-shadow: 0 20px 40px rgba(0,0,0,.25);
+  padding: 1.25rem;
+}
+/* Inputs inside login */
+#viewLogin input[type="email"],
+#viewLogin input[type="password"] {
+  height: 44px;
+}
+/* Remember me row */
+.remember-row, #rememberRow {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+  margin-top: .35rem;
+}
+#viewLogin input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  vertical-align: middle;
+  accent-color: #10b981; /* teal-ish to match main theme */
+}
+#viewLogin label.remember-label {
+  margin: 0;
+  line-height: 1.2;
+}
+/* Center the login wrapper itself if an older layout is used */
+#loginWrapper, .login-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+}
+/* Buttons */
+#viewLogin .btn.primary {
+  height: 42px;
+  border-radius: .75rem;
+}
+
+
+
+/* === v34: remember me alignment (single line, text on the right) === */
+.remember-row, #rememberRow {
+  display: inline-flex;           /* avoid full row break */
+  align-items: center;            /* vertical center */
+  gap: .5rem;                     /* space between box and text */
+  white-space: nowrap;            /* keep on one line */
+}
+#viewLogin .remember-row input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  vertical-align: middle;
+  margin: 0;
+}
+#viewLogin .remember-label {
+  margin: 0;
+  line-height: 1.1;
+  white-space: nowrap;
+}
+
+/* If the login form uses CSS grid, ensure the remember-row can span a column cleanly */
+#viewLogin .remember-row {
+  grid-column: auto / span 1;     /* don't force full width; keeps it compact */
+}
+
+/* défilement interne des cartes/listes */
+.scrollable {
+  max-height: 42vh;
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding-right: 6px;
+}
+
+/* === Scroll interne forcé dans les panneaux === */
+#activeList,
+#logList,
+#m_active,
+#m_hist,
+#p_history,
+#p_history_view,
+#cg_hist {
+  max-height: 38vh;          /* ajuste si tu veux plus/moins haut */
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding-right: 6px;        /* pour éviter que la barre masque le texte */
+}
+
+/* (optionnel) petite bordure pour bien délimiter les zones qui scrollent */
+#activeList, #logList { border-radius: .6rem; }
+#m_active, #m_hist, #p_history, #p_history_view, #cg_hist { border-radius: .6rem; }
+
+/* ===== Scroll interne fiable dans les cartes/listes ===== */
+
+/* 1) Les conteneurs parents doivent autoriser la réduction de hauteur */
+.layout, .side .card, .content .card, .row, .tablewrap, .hist-table, .zone-card {
+  min-height: 0;
+  overflow: visible;     /* on n’enferme pas les enfants */
+}
+
+/* 2) Le scroll ciblé pour chaque liste */
+#activeList,
+#logList,
+#m_active,
+#m_hist,
+#p_history_view,
+#c_arch {                 /* c_arch = archives congés (quand tu l’auras) */
+  max-height: 40vh;       /* ajuste 36–48vh selon ton écran */
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding-right: 6px;     /* place pour la barre */
+  -webkit-overflow-scrolling: touch;
+}
+/* ====== SCROLL INTERNE FORCÉ ====== */
+
+/* Les colonnes/grid ne doivent pas étouffer la hauteur des enfants */
+.layout, .content, .side, #leftCol, .content .card, .side .card, .row {
+  min-height: 0 !important;
+  overflow: visible !important;
+}
+
+/* Les listes qui doivent défiler dans leur carte */
+#activeList,
+#logList,
+#m_active,
+#m_hist,
+#p_history_view,
+#c_arch {
+  display: block !important;
+  max-height: 40vh !important;    /* ajuste 36–48vh si tu veux */
+  min-height: 0 !important;
+  overflow-y: auto !important;
+  overscroll-behavior: contain !important;
+  padding-right: 6px;
+  -webkit-overflow-scrolling: touch;
+}
+/* gardez ça vers la fin du fichier pour qu'il prenne le dessus */
+.card{ overflow: hidden; }              /* évite que le contenu dépasse visuellement */
+
+.scrollable{
+  max-height: 34vh;                    /* au lieu de 40/42vh : un peu plus compact */
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding-right: 6px;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* versions ciblées (même hauteur que .scrollable) */
+#activeList,
+#logList,
+#m_active,
+#m_hist,
+#p_history,
+#p_history_view,
+#c_arch{
+  max-height: 34vh !important;
+  overflow-y: auto !important;
+  min-height: 0 !important;
+  padding-right: 6px;
+}
+/* --- Cartes avec scroll interne contrôlé --- */
+
+/* Derniers mouvements : scroll dedans, pas en dehors de la carte */
+#logCard{ 
+  display:flex; 
+  flex-direction:column; 
+  position:relative; 
+  overflow:hidden; 
+}
+#logCard #logList{
+  flex:1;
+  min-height:0;
+  overflow:auto;
+  max-height:32vh;   /* ajuste 30–34vh selon ton écran */
+  padding-right:6px;
+}
+/* --- Scroll interne : Derniers mouvements --- */
+#movesCard{
+  display:flex;
+  flex-direction:column;
+  position:relative;
+  overflow:hidden;          /* empêche le contenu de déborder */
+}
+#movesCard #logList{
+  flex:1;
+  min-height:0;
+  overflow:auto;
+  max-height:30vh;          /* ajuste 28–34vh selon ton écran */
+  padding-right:6px;
+}
+/* ===== Scroll interne : Derniers mouvements ===== */
+#logCard{
+  display:flex;
+  flex-direction:column;
+  position:relative;
+  overflow:hidden;            /* empêche le débordement visuel */
+}
+#logCard #logList{
+  flex:1;
+  min-height:0;
+  overflow:auto;
+  max-height: 30vh;          /* ajuste 28–32vh si besoin */
+  padding-right: 6px;
+}
+
+/* ===== Scroll interne : Maintenance ===== */
+#mActiveCard, #mHistCard{
+  display:flex;
+  flex-direction:column;
+  position:relative;
+  overflow:hidden;
+}
+#mActiveCard #m_active,
+#mHistCard  #m_hist{
+  flex:1;
+  min-height:0;
+  overflow:auto;
+  max-height: 32vh;          /* tu peux monter à 34–36vh */
+  padding-right: 6px;
+}
+
+/* ===== Scroll interne : Archives des congés ===== */
+#cgArchCard{
+  display:flex;
+  flex-direction:column;
+  position:relative;
+  overflow:hidden;
+}
+#cgArchCard #c_arch{
+  flex:1;
+  min-height:0;
+  overflow:auto;
+  max-height: 36vh;          /* un peu plus haut ici */
+  padding-right: 6px;
+}
+
+/* Garde-fous pour que la grille laisse respirer les enfants scrollables */
+.layout, .content, .side, #leftCol,
+.content .card, .side .card, .row {
+  min-height: 0;
+  overflow: visible;
+}
+/* ===== Scroll interne : Bennes présentes (actives) ===== */
+#activeCard{
+  display:flex;
+  flex-direction:column;
+  position:relative;
+  overflow:hidden;            /* empêche le débordement visuel */
+}
+#activeCard #activeList{
+  flex:1;
+  min-height:0;
+  overflow:auto;
+  max-height: 30vh;           /* ajuste 28–32vh selon ton écran */
+  padding-right: 6px;         /* place pour la barre */
+}
+/* ===== Scroll interne : Archives des congés ===== */
+#cgArchCard{
+  display:flex;
+  flex-direction:column;
+  position:relative;
+  overflow:hidden;
+}
+#cgArchCard #cg_archive,
+#cgArchCard #c_arch{
+  flex:1;
+  min-height:0;
+  overflow:auto;
+  max-height: 36vh;
+  padding-right: 6px;
+}
+/* --- Anti-débordement + scroll interne (cartes latérales) --- */
+#activeCard, #logCard, #cgArchCard { 
+  overflow: hidden;        /* coupe ce qui dépasserait des bords arrondis */
+  min-height: 0; 
+}
+#activeCard #activeList,
+#logCard   #logList,
+#cgArchCard #cg_archive {
+  display:block;
+  max-height: 28vh;        /* ajuste 24–32vh selon ta préférence */
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding-right: 6px;      /* petit espace pour la barre */
+  -webkit-overflow-scrolling: touch;
+  border-radius:.6rem;     /* jolie bordure interne */
+}
+/* Présence : limiter la hauteur des historiques pour ne pas pousser le bas de page */
+#p_history,
+#p_history_view {
+  max-height: 40vh;
+  overflow-y: auto;
+}
+/* === LES VENTES === */
+#viewVentes #v_plan_wrap {
+  min-height: 400px;
+}
+
+#v_plan {
+  position: relative;
+  width: 100%;
+  padding-bottom: 70%;          /* ratio hauteur, à ajuster si besoin */
+  border-radius: 1rem;
+  overflow: hidden;
+  background-color: #020617;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: contain;
+  /* Quand tu auras exporté ton plan en PNG par ex. :
+     background-image: url("img/plan_ventes.png");
+  */
+}
+
+/* Pastilles bennes */
+.v_marker {
+  position: absolute;
+  transform: translate(-50%, -100%);
+  padding: 2px 6px;
+  border-radius: 999px;
+  font-size: 10px;
+  line-height: 1.2;
+  background: #0f766e;      /* pleine par défaut */
+  color: #fff;
+  cursor: pointer;
+  white-space: nowrap;
+  box-shadow: 0 0 0 1px rgba(15,23,42,0.8), 0 8px 16px rgba(0,0,0,0.45);
+}
+
+.v_marker.v_empty {
+  background: #1d4ed8;      /* vide */
+}
+
+.v_marker.v_wash {
+  border: 2px solid #f97316; /* sur piste de lavage */
+}
+
+#v_list,
+#v_log {
+  max-height: 40vh;
+  overflow-y: auto;
+}
+/* === LES VENTES : mise en page + pastilles === */
+#viewVentes .layout {
+  display: flex;
+  gap: 1rem;
+}
+
+#v_plan_card {
+  flex: 2;
+}
+
+#viewVentes .side {
+  flex: 1;
+}
+
+#v_plan_wrap {
+  position: relative;
+  max-width: 900px;       /* 👈 réduit la taille du plan */
+  margin: 0 auto;
+}
+
+#v_plan_img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 12px;
+  border: 1px solid #334155;
+}
+
+/* calque qui contient les marqueurs */
+#v_markers {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;   /* clics "traversent" ce calque */
+}
+
+/* une pastille de benne sur le plan */
+.vente-marker {
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  border-radius: 999px;
+  background: #22c55e;        /* vert = sur site */
+  border: 2px solid #052e16;
+  transform: translate(-50%, -50%);
+  cursor: pointer;
+  pointer-events: auto;       /* clic possible sur la pastille */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 10px;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+/* optionnel : couleur spéciale pour piste de lavage / autre */
+.vente-marker.lavage {
+  background: #facc15;        /* jaune */
+}
+.vente-marker.sortie {
+  background: #f97316;        /* orange */
+}
+/* Pastille de base sur le plan des Ventes */
+.vente-marker {
+  position: absolute;
+  width: 24px;
+  height: 24px;
+  border-radius: 999px;
+  transform: translate(-50%, -50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  font-weight: 600;
+  color: #0b1120;
+  box-shadow: 0 0 0 2px rgba(15,23,42,.6);
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+/* ✅ Vide = vert */
+.vente-marker.vente-vide {
+  background: #22c55e;
+  border: 2px solid #14532d;
+  color: #022c22;
+}
+
+/* 🟥 Pleine = rouge */
+.vente-marker.vente-pleine {
+  background: #dc2626;
+  border: 2px solid #7f1d1d;
+  color: #fee2e2;
+}
+
+/* 🟡 Piste de lavage = jaune */
+.vente-marker.vente-lavage {
+  background: #eab308;
+  border: 2px solid #854d0e;
+  color: #1f2937;
+}
+#v_markers {
+  pointer-events: none;
+}
+
+.vente-marker {
+  pointer-events: auto;
+}
+/* === Fix scroll Les Ventes === */
+
+
+#v_list,
+#v_log {
+  max-height: 36vh !important;
+  overflow-y: auto !important;
+  padding-right: 6px;
+}
+/* === Les Ventes : scroll interne dans la carte de droite === */
+#viewVentes .side .card {
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  overflow: hidden;      /* on coupe ce qui dépasse de la carte */
+  min-height: 0;
+}
+
+/* les deux listes à l'intérieur de la carte de droite */
+#viewVentes #v_list,
+#viewVentes #v_log {
+  display: block;
+  flex: 1;
+  min-height: 0;
+  max-height: 32vh;      /* tu peux monter à 34–36vh si tu veux plus haut */
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding-right: 6px;
+  -webkit-overflow-scrolling: touch;
+}
+/* ==== Adaptation TABLETTES (iPad & co) ==== */
+@media (max-width: 1024px) {
+
+  /* Police un peu plus grande */
+  body {
+    font-size: 16px;
+  }
+
+  /* Layout : on aère un peu, mais on garde la colonne gauche au-dessus */
+  .layout {
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  /* Colonne de gauche + cartes à 100% de largeur */
+  #leftCol,
+  .side {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .content {
+    width: 100%;
+  }
+
+  .card {
+    padding: 0.75rem 1rem;
+  }
+
+  /* Champs plus grands pour le doigt */
+  input,
+  select,
+  textarea {
+    font-size: 16px;
+    min-height: 40px;
+  }
+
+  /* Boutons plus gros et cliquables */
+  .btn,
+  .tab {
+    font-size: 14px;
+    min-height: 40px;
+    padding: 0.4rem 0.8rem;
+  }
+
+  /* Barre du haut : nav qui peut aller à la ligne proprement */
+  .topbar nav {
+    flex-wrap: wrap;
+    row-gap: 0.3rem;
+  }
+
+  .topbar .title {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.1rem;
+  }
+}
+/* === NET STATUS BADGE === */
+.badge.online {
+  background:#15803d;
+  color:white;
+}
+
+.badge.offline {
+  background:#b91c1c;
+  color:white;
+}
+
+.badge.sync {
+  background:#b45309;
+  color:white;
+  animation: pulse 1s infinite;
+}
+
+@keyframes pulse {
+  0% { opacity:.9 }
+  50% { opacity:.4 }
+  100%{ opacity:.9 }
+}
+
+/* Bouton poubelle "Derniers mouvements" */
+#logList button[data-del]{
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* === Ajustements tablette (<= 1024px) === */
+@media screen and (max-width: 1024px) {
+
+  /* 1) Barre d'onglets en haut plus propre */
+  .topbar .right {
+    display: flex;
+    flex-wrap: wrap;      /* permet de passer sur 2 lignes si besoin */
+    gap: 6px;             /* petit espace entre les boutons */
+    justify-content: center;
+  }
+
+  .topbar .right .tab,
+  .topbar .right .btn {
+    font-size: 14px;
+    padding: 6px 10px;    /* un peu plus compact sur tablette */
+  }
+
+}
+/* 🧁 Mise en page spéciale tablettes (iPad, etc.) */
+@media (max-width: 1024px) {
+
+  /* Topbar : on aère et on centre un peu mieux */
+  .topbar {
+    flex-wrap: wrap;
+    gap: .5rem;
+  }
+
+  .topbar .title {
+    width: 100%;
+    text-align: center;
+    margin-top: .25rem;
+  }
+
+  .topbar .right {
+    width: 100%;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: .35rem;
+  }
+
+  .topbar .right .tab {
+    padding: .3rem .7rem;
+    font-size: .8rem;
+  }
+
+  /* Mise en page principale : colonne sur tablette */
+  .layout {
+    flex-direction: column;
+    gap: .75rem;
+  }
+
+  #leftCol {
+    width: 100%;
+    max-width: none;
+  }
+
+  .content {
+    width: 100%;
+  }
+
+  /* Cartes zones un peu plus larges */
+  .zone-card {
+    min-width: 260px;
+  }
+
+  /* Boutons en bas des listes scrolables */
+  .scrollable {
+    max-height: 35vh;
+  }
+
+  /* Bouton corbeille bien rond dans "Derniers mouvements" */
+  #logList button[data-del] {
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    border-radius: 999px !important;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+}
+/* ===== Modal QR print ===== */
+#qrModal .qrbox{
+  width:min(920px, 96vw);
+  background:#0b1524;
+  border:1px solid #223244;
+  border-radius:16px;
+  padding:14px;
+  box-shadow:0 24px 60px rgba(0,0,0,.45);
+}
+#qrModal .qrhead{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+  margin-bottom:12px;
+}
+#qrModal .qtitle{font-weight:900;font-size:1.05rem}
+#qrModal .qsub{opacity:.85;font-size:.9rem;margin-top:2px}
+#qrModal .qrgrid{
+  display:grid;
+  grid-template-columns: 1fr 1fr;
+  gap:12px;
+}
+#qrModal .qrcard{
+  background:linear-gradient(180deg,#0f1a27,#0b131e);
+  border:1px solid #223244;
+  border-radius:14px;
+  padding:12px;
+  min-height:220px;
+}
+#qrModal label{display:block;margin-top:.25rem;margin-bottom:.25rem;color:#cfe2f8;font-size:.9rem}
+#qrModal .qrpreview{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  min-height:240px;
+  border:1px dashed #334155;
+  border-radius:12px;
+  background:#07101d;
+}
+.btn.qr{
+  padding:.35rem .6rem;
+  border-radius:999px;
+  font-weight:800;
+}
+@media(max-width:900px){
+  #qrModal .qrgrid{grid-template-columns:1fr}
+}
+/* cache l'ancien gros bloc QR si besoin */
+#qrBox, #qrWrap, #qrArea { display:none !important; }
+/* ===== QR Modal + impression ===== */
+#qrModal .qrbox { overflow: hidden; }
+.qr-sheet{
+  display:grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 12px;
+}
+.qr-label{
+  border:1px solid #334155;
+  border-radius:12px;
+  padding:10px;
+  background:#0b1b2c;
+}
+.qr-label .top{font-weight:900;margin-bottom:6px}
+.qr-label .sub{font-size:.9rem;opacity:.85;margin-bottom:8px}
+.qr-label .qr{display:flex;justify-content:center;align-items:center;padding:8px;background:#fff;border-radius:10px}
+
+@media print{
+  body *{ visibility:hidden !important; }
+  #qrModal, #qrModal *{ visibility:visible !important; }
+  #qrModal{ position:fixed; inset:0; background:#fff !important; }
+  #qrClose, #qrBuild, #qrPrint, #qrHint,
+  #qrQty, #qrTitle, #qrDesc{ display:none !important; }
+  .qr-label{ background:#fff !important; border:1px solid #000 !important; }
+}
+/* Espace entre la date/heure et les boutons Entrée / Dépôt / Sortie */
+.actions-quick input[type="datetime-local"],
+.actions-quick input[type="date"] {
+  margin-bottom: 8px !important;
+}
+/* Espace sous le champ date/heure avant les boutons */
+input[type="datetime-local"] {
+  margin-bottom: 10px;
+  display: block;
+}
+/* Masque le texte "QR Benne (scan = ouverture directe)" */
+.qr-help,
+.qr-hint,
+.small-note,
+.help-text {
+  display: none !important;
+}
+/* 🔕 Masque uniquement le label "QR Benne (scan = ouverture directe)" */
+#quickCard label + #qrBox {
+  /* rien */
+}
+#quickCard label:has(+ #qrBox){
+  display:none !important;
+}
+/* =========================================================
+   ✅ PATCH TABLETTE — Présence (anti superposition)
+   À coller tout en bas du style.css
+   ========================================================= */
+
+@media (max-width: 1024px){
+
+  /* 1) IMPORTANT : .layout est un GRID, donc on force 1 colonne */
+  .layout{
+    grid-template-columns: 1fr !important;
+    gap: .75rem !important;
+    padding: .75rem !important;
+  }
+
+  /* colonne gauche = full width */
+  #leftCol, .side{
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+
+  .content{
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+
+  /* 2) Présence : évite que les toolbars/boutons s'écrasent */
+  #viewPresence .row,
+  #viewPresence .line,
+  #viewPresence .hist-actions{
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    gap: 8px !important;
+  }
+
+  /* boutons + tabs plus "touch" */
+  #viewPresence .btn,
+  #viewPresence button,
+  #viewPresence .tab{
+    min-height: 44px !important;
+    padding: 10px 12px !important;
+    border-radius: 14px !important;
+    white-space: nowrap !important;
+  }
+
+  /* 3) Tableau présence : pas d’écrasement -> scroll horizontal */
+  #viewPresence .tablewrap{
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch;
+    border-radius: 14px;
+  }
+
+  /* TON tableau présence est un grid : on lui donne une largeur mini */
+  #viewPresence .table{
+    min-width: 920px !important; /* force le scroll au lieu de compresser */
+  }
+
+  /* Colonnes & inputs dans le tableau */
+  #viewPresence .tr input[type="text"],
+  #viewPresence input,
+  #viewPresence select{
+    min-height: 44px !important;
+    font-size: 16px !important;
+  }
+
+  /* 4) Historique présence : scroll propre, pas d’overflow qui casse */
+  #p_history,
+  #p_history_view{
+    max-height: 42vh !important;
+    overflow: auto !important;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  /* 5) Sécurité : si un bloc est en fixed/sticky dans Présence -> on neutralise */
+  #viewPresence .sticky,
+  #viewPresence [style*="position:fixed"],
+  #viewPresence [style*="position: sticky"]{
+    position: static !important;
+    top: auto !important;
+    bottom: auto !important;
+  }
+}
+@media (max-width: 1024px){
+  /* Exemple: si tu as une barre d'actions en haut de Présence */
+  #viewPresence .actions,
+  #viewPresence .toolbar{
+    display: grid !important;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 8px !important;
+  }
+}
+/* =========================================================
+   ✅ PRESENCE — FIX TABLETTE (anti superposition boutons)
+   À coller tout en bas du style.css
+   ========================================================= */
+
+@media (max-width: 1024px){
+
+  /* 1) Onglet Présence : toutes les rangées peuvent WRAP */
+  #viewPresence .row,
+  #viewPresence .line,
+  #p_bottom_tools .row,
+  #p_bottom_tools .line{
+    flex-wrap: wrap !important;
+    align-items: center;
+    gap: .45rem !important;
+  }
+
+  /* 2) Champ Semaine (ISO) prend la largeur (évite que ça pousse les boutons) */
+  #viewPresence input,
+  #viewPresence select,
+  #p_bottom_tools input,
+  #p_bottom_tools select{
+    flex: 1 1 260px !important;
+    min-width: min(100%, 420px) !important;
+  }
+
+  /* 3) Boutons : tailles cohérentes + wrap propre (plus de chevauchement) */
+  #viewPresence .btn,
+  #p_bottom_tools .btn,
+  #viewPresence button,
+  #p_bottom_tools button{
+    flex: 0 1 auto;
+    min-height: 40px;
+    padding: .45rem .75rem;
+    font-size: 14px;
+    white-space: nowrap;
+  }
+
+  /* 4) Ligne "Tout cocher / Tout décocher" : on force le retour à la ligne si besoin */
+  #viewPresence button{
+    max-width: 100%;
+  }
+
+  /* 5) Espace de sécurité AVANT le tableau (empêche les boutons de “mordre” sur l’entête) */
+  #viewPresence .tablewrap,
+  #viewPresence .hist-table{
+    margin-top: 10px !important;
+  }
+
+  /* 6) Historique des semaines : boutons en wrap (pas en une ligne infinie) */
+  #p_history,
+  #p_history_view{
+    display: flex;
+    flex-wrap: wrap;
+    gap: .45rem;
+  }
+
+  /* 7) Bloc "Outils (bas de page)" : on aère + évite le débordement horizontal */
+  #p_bottom_tools{
+    overflow: hidden; /* coupe tout débordement visuel dans la carte */
+  }
+
+  /* 8) Si le tableau présence est large : scroll horizontal fluide */
+  #viewPresence .tablewrap{
+    overflow: auto !important;
+    -webkit-overflow-scrolling: touch;
+  }
+}
+/* =========================================================
+   ✅ PATCH TABLETTE — ONGLET PRÉSENCE (anti superposition)
+   À coller TOUT EN BAS de style.css
+   ========================================================= */
+
+/* 1) Les barres / lignes de contrôle : on autorise le retour à la ligne + on empêche le chevauchement */
+#viewPresence .row,
+#viewPresence .line{
+  flex-wrap: wrap !important;
+  align-items: center;
+  gap: .5rem .6rem !important;
+}
+
+/* 2) Sur tablette : on empile proprement les blocs "Semaine" / "Employé à ajouter" / boutons */
+@media (max-width: 1024px){
+  #viewPresence .line{
+    flex-direction: column !important;
+    align-items: stretch !important;
+  }
+  #viewPresence .line > *{
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+
+  /* boutons de la ligne: pas d’écrasement */
+  #viewPresence .btn,
+  #viewPresence .tab,
+  #viewPresence button{
+    max-width: 100%;
+    white-space: normal;         /* autorise 2 lignes si besoin */
+    line-height: 1.15;
+  }
+}
+
+/* 3) Donne un peu d’air avant le tableau pour éviter que les boutons “collent” au header */
+#viewPresence .tablewrap,
+#viewPresence .table{
+  margin-top: .55rem !important;
+}
+
+/* 4) Tableau Présence : centrage colonne Employé + tailles plus propres */
+#viewPresence .table>div{
+  padding: .35rem .45rem !important; /* réduit un peu la hauteur */
+}
+
+/* Colonne "Employé" : centré (prénom/nom) */
+#viewPresence .tr>.emp{
+  display:flex !important;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;       /* ✅ centre horizontal */
+  text-align:center;
+  padding: .45rem .55rem !important;
+  gap:.1rem;
+}
+
+/* Header un peu plus compact */
+#viewPresence .thead>div{
+  padding: .5rem .55rem !important;
+}
+
+/* 5) ✅ Checkboxes : plus petites + propres (sans faire “pâté”) */
+#viewPresence .table input[type="checkbox"]{
+  appearance: none;
+  -webkit-appearance: none;
+  width: 26px;              /* ajuste 24–28 si tu veux */
+  height: 26px;
+  border-radius: 8px;
+  border: 1px solid #334155;
+  background: rgba(255,255,255,.06);
+  display: inline-grid;
+  place-items: center;
+}
+
+/* cochée = couleur + check visible */
+#viewPresence .table input[type="checkbox"]:checked{
+  background: rgba(34,197,94,.22);
+  border-color: rgba(34,197,94,.65);
+}
+#viewPresence .table input[type="checkbox"]:checked::after{
+  content: "✓";
+  font-weight: 900;
+  font-size: 18px;
+  line-height: 1;
+  color: #d1fae5;
+}
+
+/* 6) Commentaires : champ un peu plus compact sur tablette */
+@media (max-width: 1024px){
+  #viewPresence .tr input[type="text"]{
+    min-height: 38px;
+    font-size: 15px;
+  }
+}
+/* =========================================================
+   ✅ PRESENCE — TABLET CLEAN LAYOUT (no overlap)
+   À COLLER TOUT EN BAS du style.css
+   ========================================================= */
+@media (max-width: 1024px){
+
+  /* 1) On évite les chevauchements : tout doit pouvoir wrap */
+  #viewPresence .row,
+  #viewPresence .line{
+    flex-wrap: wrap !important;
+    align-items: stretch !important;
+  }
+
+  /* Important: tes .col ont un min-width qui bloque le retour à la ligne */
+  #viewPresence .row > .col{
+    min-width: 0 !important;
+    flex: 1 1 260px !important;
+  }
+
+  /* 2) Bloc du haut (Semaine + Employé à ajouter) :
+        on force une grille responsive qui casse en 2 colonnes puis 1 */
+  #viewPresence .row{
+    gap: .5rem !important;
+  }
+
+  /* On rend tous les champs "normaux" (chez toi certains prennent une hauteur énorme sur iPad) */
+  #viewPresence input[type="text"],
+  #viewPresence input[type="date"],
+  #viewPresence input[type="datetime-local"],
+  #viewPresence select,
+  #viewPresence textarea{
+    width: 100% !important;
+    min-height: 44px !important;
+    height: 44px !important;
+    font-size: 16px !important;
+  }
+
+  /* Boutons : taille tablette + pas de chevauchement */
+  #viewPresence .btn,
+  #viewPresence button{
+    min-height: 44px !important;
+    padding: .55rem .85rem !important;
+    font-size: 14px !important;
+    white-space: nowrap !important;
+    max-width: 100% !important;
+  }
+
+  /* 3) Les groupes de boutons (Tous présents / Tout décocher / Tout cocher) :
+        on force le retour à la ligne propre */
+  #viewPresence .row .btn{
+    flex: 0 0 auto;
+  }
+
+  /* 4) Tableau présence : plus compact + alignements */
+  #viewPresence .tablewrap{
+    overflow: auto !important;
+    -webkit-overflow-scrolling: touch;
+    border-radius: 12px !important;
+  }
+
+  /* Colonnes plus raisonnables sur tablette (évite le "pâté") */
+  #viewPresence .table{
+    grid-template-columns: 1.1fr repeat(5, .55fr) 1.2fr .7fr !important;
+  }
+
+  /* Cellules : on réduit le padding */
+  #viewPresence .thead > div{
+    padding: .45rem .45rem !important;
+    font-size: 13px !important;
+  }
+  #viewPresence .tr > div{
+    padding: .25rem .25rem !important;
+  }
+
+  /* Colonne Employé : centrage vertical + texte plus propre */
+  #viewPresence .tr > .emp{
+    display: flex !important;
+    align-items: center !important;
+    justify-content: flex-start !important;  /* mets center si tu veux vraiment centré horizontal */
+    text-align: left !important;
+    padding: .45rem .55rem !important;
+    font-size: 14px !important;
+    line-height: 1.1 !important;
+  }
+
+  /* 5) Cases à cocher : taille “pro” (moins grosses) */
+  #viewPresence input[type="checkbox"]{
+    width: 22px !important;
+    height: 22px !important;
+    transform: none !important;
+    margin: 0 !important;
+    accent-color: var(--ok);
+  }
+
+  /* Si tes checkboxes sont dans des cellules centrées */
+  #viewPresence .tr > div{
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+  }
+
+  /* 6) Historique des semaines : boutons qui wrap proprement */
+  #viewPresence #p_history,
+  #viewPresence #p_history_view{
+    display: flex !important;
+    flex-wrap: wrap !important;
+    gap: .4rem !important;
+    max-height: none !important;
+  }
+
+  /* 7) Outils bas de page : on évite les boutons qui se marchent dessus */
+  #viewPresence #p_bottom_tools,
+  #viewPresence .hist-actions{
+    display: flex !important;
+    flex-wrap: wrap !important;
+    gap: .45rem !important;
+    align-items: center !important;
+  }
+}
+/* =========================
+   PRESENCE — FIX TABLET UI
+   (à coller tout en bas)
+   ========================= */
+
+/* On cible la vue présence si elle existe (chez toi c'est très probablement #viewPresence) */
+#viewPresence { --p-btn-h: 38px; --p-btn-fs: 14px; --p-gap: 8px; }
+
+/* Fallback si jamais ton conteneur n'est pas #viewPresence :
+   (tu peux laisser, ça ne casse rien) */
+#viewPresence, #viewPresence * { box-sizing: border-box; }
+
+/* 1) Barres d’actions de Présence : jamais de superposition -> wrap + gap */
+#viewPresence .row,
+#viewPresence .line {
+  flex-wrap: wrap !important;
+  gap: var(--p-gap) !important;
+  align-items: center !important;
+}
+
+/* 2) Boutons / champs : compact sur tablette dans Présence */
+@media (max-width: 1024px){
+
+  /* Boutons */
+  #viewPresence .btn,
+  #viewPresence button,
+  #viewPresence .tab{
+    min-height: var(--p-btn-h) !important;
+    height: var(--p-btn-h) !important;
+    padding: 6px 10px !important;
+    font-size: var(--p-btn-fs) !important;
+    line-height: 1 !important;
+    white-space: nowrap !important;
+  }
+
+  /* Champs (évite les énormes rectangles) */
+  #viewPresence input,
+  #viewPresence select,
+  #viewPresence textarea{
+    min-height: var(--p-btn-h) !important;
+    height: var(--p-btn-h) !important;
+    padding: 6px 10px !important;
+    font-size: 15px !important;
+  }
+
+  /* Empêche un enfant de "s’étirer" en hauteur dans une ligne */
+  #viewPresence .row > *,
+  #viewPresence .line > *{
+    align-self: center !important;
+  }
+
+  /* Les colonnes ne doivent pas forcer une hauteur */
+  #viewPresence .row > .col{
+    min-width: 220px !important;
+    flex: 1 1 220px !important;
+  }
+}
+
+/* 3) Zone “Semaine (ISO) + Semaine -1/+1 + Employé à ajouter + Réinit” :
+      on évite le mode “énorme” et on garde tout sur 2 lignes max */
+#viewPresence .line{
+  justify-content: flex-start !important;
+}
+
+/* Si ton bouton "Réinit. employés" est un .danger ou a une classe dédiée,
+   on le rend compact aussi */
+#viewPresence .danger,
+#viewPresence #btnResetEmployees,
+#viewPresence .reset-employees {
+  height: var(--p-btn-h) !important;
+  min-height: var(--p-btn-h) !important;
+  padding: 6px 10px !important;
+  font-size: var(--p-btn-fs) !important;
+}
+
+/* 4) Tableau Présence (la grille du haut) :
+      - Noms employés alignés proprement
+      - Cases (cellules) moins grosses */
+#viewPresence .tablewrap { overflow: auto; }
+#viewPresence .table { gap: 1px; }
+
+/* Cellule Employé (colonne de gauche) : centre vertical, texte propre */
+#viewPresence .tr > .emp{
+  display: flex !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  padding: 10px 12px !important;
+  line-height: 1.15 !important;
+}
+
+/* Les cellules jours : moins de padding -> cases moins "pâtées" */
+#viewPresence .tr > div{
+  padding: 6px !important;
+}
+
+/* Si tes cases vertes sont des boutons dans la cellule */
+#viewPresence .tr > div button,
+#viewPresence .tr > div .btn{
+  min-height: 34px !important;
+  height: 34px !important;
+  min-width: 44px !important;
+  padding: 0 10px !important;
+  border-radius: 10px !important;
+  font-size: 14px !important;
+  line-height: 1 !important;
+}
+
+/* Si ce sont des checkbox natives (au cas où) */
+#viewPresence input[type="checkbox"]{
+  width: 20px !important;
+  height: 20px !important;
+}
+
+/* 5) Historique des semaines saisies (tableau du bas) :
+      un peu plus de place au commentaire + scroll horizontal propre */
+#viewPresence .hist-table{
+  overflow-x: auto !important;
+}
+#viewPresence .hist-table table{
+  width: 100% !important;
+  min-width: 860px; /* évite l'écrasement */
+}
+#viewPresence .hist-table th:last-child,
+#viewPresence .hist-table td:last-child{
+  min-width: 320px; /* commentaire plus large */
+}
+
+/* 6) Outils bas de page : wrap propre + pas de chevauchement */
+#viewPresence #p_tools,
+#viewPresence .p-tools,
+#viewPresence .tools,
+#viewPresence .hist-actions{
+  display: flex !important;
+  flex-wrap: wrap !important;
+  gap: 8px !important;
+  align-items: center !important;
+}
+/* =========================
+   v36 — PRESENCE tablette : alignements + tailles
+   A coller tout en bas du style.css
+========================= */
+
+/* 1) Sur tablette : on évite les "colonnes" trop larges */
+@media (max-width: 1024px){
+
+  /* Réduit la contrainte qui force des gros blocs */
+  #viewPresence .row > .col{
+    min-width: 160px !important;
+    flex: 1 1 160px !important;
+  }
+
+  /* 2) Ligne du haut (Semaine ISO + boutons -1/+1 + ajout employé + reset) :
+        on passe en grid propre */
+  #viewPresence .line{
+    display: grid !important;
+    grid-template-columns: 1fr auto auto; /* semaine | -1 | +1 */
+    gap: 10px !important;
+    align-items: end !important;
+  }
+
+  /* Bloc "Employé à ajouter" : on le met sur une 2e ligne clean */
+  #viewPresence .line .col,
+  #viewPresence .line .row{
+    min-width: 0 !important;
+  }
+
+  /* Si ton bloc "Employé à ajouter" est dans la même .line, il ira sous la semaine */
+  #viewPresence .line > *:nth-child(4){
+    grid-column: 1 / -1 !important;
+    margin-top: 6px !important;
+  }
+
+  /* 3) Tailles : boutons + inputs moins énormes */
+  #viewPresence button,
+  #viewPresence .btn{
+    font-size: 13px !important;
+    padding: .38rem .65rem !important;
+    min-height: 34px !important;
+    border-radius: 12px !important;
+  }
+
+  /* Input "Nom Prénom" moins large / moins haut */
+  #viewPresence input[type="text"],
+  #viewPresence input[type="search"]{
+    height: 38px !important;
+    max-width: 340px !important;
+  }
+
+  /* Bouton "Ajouter" sous le champ : pas full width géant */
+  #viewPresence button#p_add,
+  #viewPresence .btn#p_add{
+    width: auto !important;
+    min-width: 140px !important;
+    justify-self: start !important;
+  }
+
+  /* Bouton "Réinit. employés" : pas un gros pavé */
+  #viewPresence button#p_reset,
+  #viewPresence .btn#p_reset,
+  #viewPresence .reset-btn{
+    padding: .38rem .65rem !important;
+    min-height: 34px !important;
+    width: auto !important;
+  }
+
+  /* 4) Tableau Présence : cases plus petites + centrage plus clean */
+  #viewPresence .tablewrap{ overflow:auto; }
+
+  /* Colonnes : un peu plus de place aux commentaires */
+  #viewPresence .table{
+    grid-template-columns: 1.25fr repeat(5, .55fr) 2.4fr .65fr !important;
+  }
+
+  /* Cellules plus compactes */
+  #viewPresence .tr > div{ padding: .22rem .35rem !important; }
+  #viewPresence .tr > .emp{
+    display:flex !important;
+    align-items:center !important;
+    padding: .35rem .55rem !important;
+  }
+
+  /* Si tes "cases" sont des boutons dans le tableau */
+  #viewPresence .table button,
+  #viewPresence .table .btn{
+    width: 44px !important;
+    height: 40px !important;
+    padding: 0 !important;
+    display:flex !important;
+    align-items:center !important;
+    justify-content:center !important;
+    border-radius: 10px !important;
+  }
+
+  /* 5) Outils (bas de page) : wrap + alignement => plus de chevauchement */
+  #viewPresence .hist-actions{
+    display:flex !important;
+    flex-wrap: wrap !important;
+    gap: 8px !important;
+    align-items: center !important;
+  }
+
+  /* Le select "Semaine X, 2026" ne doit pas prendre 100% et faire chevaucher */
+  #viewPresence .hist-actions select,
+  #viewPresence .hist-actions input,
+  #viewPresence .hist-actions .week-select{
+    flex: 1 1 240px !important;
+    max-width: 320px !important;
+  }
+
+  /* Boutons semaine -1 / +1 : pas collés au select */
+  #viewPresence .hist-actions button,
+  #viewPresence .hist-actions .btn{
+    flex: 0 0 auto !important;
+    margin: 0 !important;
+  }
+}
+/* =========================
+   PRESENCE – FIX iPad (alignement semaine -1 / +1, pas de chevauchement)
+   À coller TOUT EN BAS du style.css
+   ========================= */
+@media (max-width: 1024px){
+
+  /* 1) Les lignes de contrôles doivent pouvoir revenir à la ligne proprement */
+  #viewPresence .line,
+  #viewPresence .row,
+  #viewPresence .actions,
+  #viewPresence .actions-quick,
+  #viewPresence .tools,
+  #viewPresence .toolbar,
+  #viewPresence .controls{
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    gap: 8px !important;
+  }
+
+  /* 2) Empêche les enfants de forcer une largeur mini qui casse le layout */
+  #viewPresence .line > *,
+  #viewPresence .row  > *{
+    min-width: 0 !important;
+  }
+
+  /* 3) Champ "Semaine X, YYYY" : prend la place dispo, mais ne pousse pas tout */
+  /* (on met plusieurs IDs possibles au cas où) */
+  #viewPresence input[type="text"],
+  #viewPresence input[type="week"],
+  #viewPresence select{
+    max-width: 100% !important;
+  }
+
+  #viewPresence #p_week,
+  #viewPresence #p_week_iso,
+  #viewPresence #pWeek,
+  #viewPresence #pWeekIso,
+  #viewPresence #weekIso,
+  #viewPresence .week-iso,
+  #viewPresence .weekIso,
+  #viewPresence .week-field{
+    flex: 1 1 260px !important;   /* grand mais flexible */
+    min-width: 220px !important;
+    width: auto !important;
+  }
+
+  /* 4) Boutons < Semaine -1 / Semaine +1 : compacts et jamais en superposition */
+  #viewPresence button,
+  #viewPresence .btn{
+    height: 40px !important;
+    padding: 6px 10px !important;
+    font-size: 14px !important;
+    line-height: 1 !important;
+    white-space: nowrap !important;
+  }
+
+  /* Cible spéciale si tu as des IDs sur les boutons */
+  #viewPresence #p_prev,
+  #viewPresence #p_next,
+  #viewPresence #weekPrev,
+  #viewPresence #weekNext{
+    flex: 0 0 auto !important;
+  }
+
+  /* 5) Bloc "Employé à ajouter" : pas énorme, et aligné */
+  #viewPresence #p_emp_name,
+  #viewPresence #p_add_name,
+  #viewPresence #empAdd,
+  #viewPresence .emp-add input{
+    height: 40px !important;
+    padding: 6px 10px !important;
+    font-size: 14px !important;
+  }
+
+  /* 6) Ligne "Outils (bas de page)" : même traitement (évite le bouton qui mord sur le champ) */
+  #viewPresence #p_tools,
+  #viewPresence #p_tools_line,
+  #viewPresence #toolsPresence,
+  #viewPresence .tools-line{
+    display: flex !important;
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    gap: 8px !important;
+  }
+
+  #viewPresence #p_tools input[type="text"],
+  #viewPresence #p_tools input[type="week"],
+  #viewPresence #p_tools select{
+    flex: 1 1 260px !important;
+    min-width: 220px !important;
+    width: auto !important;
+  }
+
+  /* 7) Petit garde-fou anti chevauchement (si un parent a un overflow chelou) */
+  #viewPresence .card{
+    overflow: hidden; /* garde les bords propres */
+  }
+}
+/* =========================
+   PRESENCE – iPad FIX (sans dépendre de #viewPresence)
+   - empêche la superposition du champ semaine avec < Semaine -1 / Semaine +1
+   - rend la ligne "Semaine (ISO)" propre
+   ========================= */
+@media (max-width: 1024px){
+
+  /* 0) Cible large : tout conteneur dont l'id contient presence/Presence */
+  [id*="Presence"], [id*="presence"]{
+    /* rien, juste pour le scope ci-dessous */
+  }
+
+  /* 1) Les lignes de contrôles : wrap + align propre */
+  [id*="Presence"] .line,
+  [id*="presence"] .line,
+  [id*="Presence"] .row,
+  [id*="presence"] .row{
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    justify-content: flex-start !important; /* évite space-between qui “étire” */
+    gap: 8px !important;
+  }
+
+  /* 2) Anti-chevauchement : interdit les positions “bizarres” dans ces lignes */
+  [id*="Presence"] .line > *,
+  [id*="presence"] .line > *,
+  [id*="Presence"] .row  > *,
+  [id*="presence"] .row  > *{
+    position: static !important;   /* si un bouton est en absolute → fini */
+    margin: 0 !important;          /* stop marges négatives/étranges */
+    min-width: 0 !important;
+    max-width: 100% !important;
+  }
+
+  /* 3) Le champ "Semaine X, YYYY" : NE DOIT PAS être à 100% sinon il se fait recouvrir */
+  [id*="Presence"] input,
+  [id*="presence"] input,
+  [id*="Presence"] select,
+  [id*="presence"] select{
+    width: auto !important;
+  }
+
+  /* 4) Le bloc semaine (le champ juste après "Semaine (ISO)") :
+        on le rend flexible mais pas plein écran */
+  [id*="Presence"] .line input,
+  [id*="presence"] .line input,
+  [id*="Presence"] .row  input,
+  [id*="presence"] .row  input{
+    flex: 1 1 260px !important;
+    min-width: 240px !important;
+    max-width: 360px !important;   /* empêche d’écraser les boutons */
+  }
+
+  /* 5) Boutons compacts (semaine -1 / +1 / ajouter / réinit) */
+  [id*="Presence"] button,
+  [id*="presence"] button,
+  [id*="Presence"] .btn,
+  [id*="presence"] .btn{
+    height: 38px !important;
+    padding: 6px 10px !important;
+    font-size: 14px !important;
+    line-height: 1 !important;
+    white-space: nowrap !important;
+    flex: 0 0 auto !important;
+  }
+
+  /* 6) Cas spécifique : si un bouton est collé au champ, on met un petit écart */
+  [id*="Presence"] .line button,
+  [id*="presence"] .line button{
+    margin-left: 6px !important;
+  }
+}
+
+/* =========================
+   LBTA UI Refresh 2026
+   Surcouche visuelle premium sans changer la logique
+   ========================= */
+:root{
+  --ui-bg: #07111b;
+  --ui-bg-soft: #0d1a27;
+  --ui-panel: rgba(10, 20, 32, 0.82);
+  --ui-panel-solid: #0e1926;
+  --ui-panel-strong: #132334;
+  --ui-border: rgba(150, 183, 214, 0.14);
+  --ui-border-strong: rgba(132, 198, 188, 0.34);
+  --ui-text: #edf5ff;
+  --ui-muted: #93a8bf;
+  --ui-accent: #57d6b5;
+  --ui-accent-strong: #1cb58c;
+  --ui-warn: #ff7a59;
+  --ui-danger: #f45b69;
+  --ui-shadow: 0 24px 60px rgba(0, 0, 0, 0.34);
+}
+
+html, body{
+  font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  background:
+    radial-gradient(circle at top left, rgba(87, 214, 181, 0.12), transparent 28%),
+    radial-gradient(circle at top right, rgba(105, 147, 255, 0.12), transparent 22%),
+    linear-gradient(180deg, #0a1621 0%, #07111b 100%);
+  color: var(--ui-text);
+}
+
+body::before{
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px);
+  background-size: 36px 36px;
+  mask-image: linear-gradient(180deg, rgba(0,0,0,0.35), transparent 90%);
+}
+
+.topbar{
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: grid;
+  grid-template-columns: auto auto auto minmax(260px, 1fr) auto;
+  align-items: center;
+  gap: .75rem;
+  padding: .9rem 1.15rem;
+  background: rgba(7, 15, 25, 0.78);
+  border-bottom: 1px solid var(--ui-border);
+  backdrop-filter: blur(18px);
+  box-shadow: 0 16px 40px rgba(0,0,0,.18);
+}
+
+.topbar .title{
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: .15rem;
+  padding: .15rem 0 .15rem .5rem;
+}
+
+.topbar .title span:first-child{
+  font-size: 1.08rem;
+  font-weight: 800;
+  letter-spacing: .02em;
+}
+
+.clock{
+  margin: 0;
+  color: #8fe4d0;
+  font-size: .88rem;
+  font-weight: 700;
+  letter-spacing: .18em;
+}
+
+nav.right{
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: .55rem;
+  margin-left: 0;
+}
+
+.badge{
+  display: inline-flex;
+  align-items: center;
+  gap: .35rem;
+  min-height: 34px;
+  padding: .38rem .78rem;
+  border-radius: 999px;
+  border: 1px solid var(--ui-border);
+  background: rgba(255,255,255,.04);
+  color: #cfe4fb;
+  font-weight: 700;
+  letter-spacing: .01em;
+}
+
+#netStatus.badge.online{ background: rgba(87, 214, 181, 0.14); border-color: rgba(87, 214, 181, 0.4); color: #b8ffeb; }
+#netStatus.badge.offline{ background: rgba(244, 91, 105, 0.14); border-color: rgba(244, 91, 105, 0.36); color: #ffd4da; }
+#netStatus.badge.sync{ background: rgba(255, 186, 73, 0.16); border-color: rgba(255, 186, 73, 0.32); color: #ffe3a8; }
+
+.layout{
+  gap: 1.25rem;
+  padding: 1.25rem;
+  align-items: start;
+}
+
+.side{
+  position: sticky;
+  top: 88px;
+}
+
+.side .card,
+.content .card,
+.card{
+  background:
+    linear-gradient(180deg, rgba(18, 31, 46, 0.95), rgba(10, 20, 31, 0.95));
+  border: 1px solid var(--ui-border);
+  border-radius: 22px;
+  padding: 1.1rem 1.15rem;
+  box-shadow: var(--ui-shadow);
+}
+
+.card h2,
+.card h3{
+  margin-top: 0;
+  margin-bottom: .85rem;
+  color: #f4f9ff;
+  letter-spacing: .01em;
+}
+
+.card h2{
+  font-size: 1.08rem;
+}
+
+.small{
+  color: var(--ui-muted);
+  line-height: 1.45;
+}
+
+label{
+  display: inline-block;
+  margin-bottom: .4rem;
+  color: #cae0f5;
+  font-size: .88rem;
+  font-weight: 700;
+  letter-spacing: .01em;
+}
+
+input,
+select,
+textarea{
+  width: 100%;
+  min-height: 46px;
+  border-radius: 14px;
+  border: 1px solid rgba(151, 177, 206, 0.16);
+  background: linear-gradient(180deg, rgba(12, 25, 39, 0.98), rgba(9, 18, 29, 0.98));
+  color: var(--ui-text);
+  padding: .78rem .9rem;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.03);
+  transition: border-color .2s ease, box-shadow .2s ease, transform .2s ease;
+}
+
+input::placeholder,
+textarea::placeholder{
+  color: #6f879f;
+}
+
+input:focus,
+select:focus,
+textarea:focus{
+  outline: none;
+  border-color: rgba(87, 214, 181, 0.55);
+  box-shadow: 0 0 0 4px rgba(87, 214, 181, 0.12);
+}
+
+.btn,
+.tab,
+button{
+  min-height: 42px;
+  border-radius: 14px;
+  border: 1px solid rgba(151, 177, 206, 0.14);
+  background: linear-gradient(180deg, rgba(23, 38, 56, 0.98), rgba(12, 22, 34, 0.98));
+  color: #eef7ff;
+  font-weight: 700;
+  letter-spacing: .01em;
+  padding: .68rem .95rem;
+  box-shadow: 0 10px 24px rgba(0,0,0,.18);
+  transition: transform .16s ease, box-shadow .16s ease, border-color .16s ease, background .16s ease;
+}
+
+.btn:hover,
+.tab:hover,
+button:hover{
+  transform: translateY(-1px);
+  border-color: rgba(87, 214, 181, 0.32);
+  box-shadow: 0 16px 30px rgba(0,0,0,.24);
+}
+
+.btn.primary,
+button.primary{
+  background: linear-gradient(135deg, #69e4c3 0%, #1eb892 100%);
+  color: #08211b;
+  border-color: transparent;
+}
+
+.btn.danger,
+button.danger,
+#logout{
+  background: linear-gradient(135deg, #ff8a6b 0%, #f45b69 100%) !important;
+  color: #fff4f4 !important;
+  border-color: transparent !important;
+}
+
+.tab{
+  border-radius: 999px;
+  background: rgba(255,255,255,.04);
+}
+
+.tab.active{
+  background: linear-gradient(135deg, #7ee7ca 0%, #35c4a0 100%);
+  color: #08231a;
+  border-color: transparent;
+  box-shadow: 0 14px 28px rgba(28, 181, 140, 0.26);
+}
+
+.zones{
+  gap: 1rem;
+}
+
+.zone-card{
+  min-height: 170px;
+  padding: 1rem;
+  border-radius: 22px;
+  background: linear-gradient(180deg, rgba(17, 31, 45, 0.96), rgba(10, 21, 34, 0.96));
+  border: 1px solid var(--ui-border);
+  box-shadow: var(--ui-shadow);
+  transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease;
+}
+
+.zone-card:hover{
+  transform: translateY(-3px);
+  border-color: rgba(87, 214, 181, 0.32);
+}
+
+.zone-card.good{
+  background: linear-gradient(180deg, rgba(12, 50, 41, 0.88), rgba(10, 30, 26, 0.95));
+  border-color: rgba(87, 214, 181, 0.18);
+}
+
+.zone-card.busy{
+  background: linear-gradient(180deg, rgba(61, 28, 34, 0.9), rgba(30, 16, 21, 0.96));
+  border-color: rgba(244, 91, 105, 0.18);
+}
+
+.count{
+  font-size: 2.3rem;
+  color: #f8fcff;
+}
+
+#planWrap,
+#v_plan_card{
+  background:
+    radial-gradient(circle at top, rgba(87,214,181,.08), transparent 32%),
+    linear-gradient(180deg, rgba(14, 25, 38, 0.98), rgba(8, 16, 26, 0.98));
+  border: 1px solid var(--ui-border);
+  border-radius: 24px;
+  box-shadow: var(--ui-shadow);
+}
+
+#viewLots .card,
+#viewMaint .card,
+#viewPresence .card,
+#viewConges .card,
+#viewVentes .card{
+  border-radius: 24px;
+}
+
+#activeList > .row,
+#logList > .row,
+#v_list > .row,
+#v_log > .row{
+  padding: .65rem .75rem;
+  margin-bottom: .45rem;
+  border-radius: 16px;
+  background: rgba(255,255,255,.03);
+  border: 1px solid rgba(255,255,255,.05);
+}
+
+#login{
+  overflow: hidden;
+}
+
+#login .bg{
+  filter: blur(2px) brightness(.42) saturate(110%);
+  transform: scale(1.04);
+}
+
+#login .overlay{
+  background:
+    radial-gradient(circle at top left, rgba(87,214,181,.22), transparent 24%),
+    radial-gradient(circle at bottom right, rgba(93, 147, 255, .2), transparent 22%),
+    linear-gradient(135deg, rgba(7, 15, 24, 0.52), rgba(5, 10, 16, 0.82));
+}
+
+#login .panel{
+  width: min(820px, 92vw);
+  margin: 9vh auto 0;
+  padding: 1.6rem 1.7rem;
+  border-radius: 28px;
+  border: 1px solid rgba(170, 210, 223, 0.18);
+  background:
+    linear-gradient(180deg, rgba(11, 22, 35, 0.9), rgba(8, 16, 27, 0.92));
+  backdrop-filter: blur(18px);
+  box-shadow: 0 30px 70px rgba(0,0,0,.4);
+}
+
+#login .panel h1{
+  margin-bottom: 1rem;
+  font-size: 1.7rem;
+  letter-spacing: .02em;
+}
+
+#login .panel::before{
+  content: "Pilotage logistique";
+  display: inline-flex;
+  align-items: center;
+  margin-bottom: 1rem;
+  padding: .38rem .72rem;
+  border-radius: 999px;
+  background: rgba(87,214,181,.12);
+  border: 1px solid rgba(87,214,181,.24);
+  color: #baf3e5;
+  font-size: .82rem;
+  font-weight: 700;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+}
+
+.remember{
+  display: inline-flex;
+  align-items: center;
+  min-height: 42px;
+  padding: 0 .25rem;
+}
+
+.remember-row,
+#rememberRow{
+  gap: .6rem;
+}
+
+#remember{
+  width: 18px;
+  height: 18px;
+  accent-color: var(--ui-accent-strong);
+}
+
+.err{
+  margin-top: .8rem;
+  padding: .7rem .85rem;
+  border-radius: 14px;
+  background: rgba(244, 91, 105, 0.12);
+  border: 1px solid rgba(244, 91, 105, 0.18);
+}
+
+@media (max-width: 1240px){
+  .topbar{
+    grid-template-columns: repeat(3, auto) 1fr;
+  }
+
+  .topbar .title{
+    grid-column: 1 / -1;
+    padding-left: 0;
+  }
+
+  nav.right{
+    grid-column: 1 / -1;
+    justify-content: flex-start;
+  }
+
+  .side{
+    position: static;
+  }
+}
+
+@media (max-width: 720px){
+  .layout{
+    padding: .9rem;
+    gap: .95rem;
+  }
+
+  .topbar{
+    padding: .85rem .8rem;
+    gap: .55rem;
+  }
+
+  .topbar .title span:first-child{
+    font-size: .98rem;
+  }
+
+  .card,
+  .side .card,
+  .content .card{
+    border-radius: 18px;
+    padding: .9rem;
+  }
+
+  #login .panel{
+    margin-top: 6vh;
+    padding: 1.2rem;
+    border-radius: 22px;
+  }
+
+  .zone-card{
+    min-height: 150px;
+    border-radius: 18px;
+  }
+}
+
+.section-kicker{
+  display: inline-flex;
+  align-items: center;
+  margin-bottom: .45rem;
+  color: #9bdcca;
+  font-size: .76rem;
+  font-weight: 800;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+
+.dashboard-hero{
+  overflow: hidden;
+  position: relative;
+  margin-bottom: 1rem;
+  background:
+    radial-gradient(circle at top left, rgba(87,214,181,.17), transparent 28%),
+    radial-gradient(circle at bottom right, rgba(98,151,255,.16), transparent 22%),
+    linear-gradient(135deg, rgba(15, 28, 42, 0.98), rgba(10, 18, 29, 0.98));
+}
+
+.dashboard-intro h2{
+  margin: 0 0 .45rem;
+  font-size: 1.55rem;
+}
+
+.dashboard-intro p{
+  max-width: 780px;
+}
+
+.dashboard-stats{
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: .8rem;
+  margin-top: 1rem;
+}
+
+.stat-card{
+  padding: .95rem 1rem;
+  border-radius: 18px;
+  border: 1px solid rgba(255,255,255,.07);
+  background: rgba(255,255,255,.04);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.03);
+}
+
+.stat-card.stat-accent{ background: linear-gradient(180deg, rgba(87,214,181,.14), rgba(87,214,181,.05)); }
+.stat-card.stat-success{ background: linear-gradient(180deg, rgba(61,196,140,.16), rgba(61,196,140,.06)); }
+.stat-card.stat-warning{ background: linear-gradient(180deg, rgba(255,147,107,.16), rgba(255,147,107,.06)); }
+
+.stat-label{
+  color: #a8bfd7;
+  font-size: .8rem;
+  font-weight: 700;
+}
+
+.stat-value{
+  margin-top: .35rem;
+  color: #f7fbff;
+  font-size: 1.7rem;
+  font-weight: 900;
+}
+
+.dashboard-row{
+  display: grid;
+  grid-template-columns: minmax(280px, 1fr) minmax(280px, 1fr);
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.dashboard-panel{
+  min-height: 100%;
+}
+
+.panel-head{
+  display: flex;
+  justify-content: space-between;
+  gap: .8rem;
+  align-items: flex-start;
+  margin-bottom: .9rem;
+}
+
+.panel-head h3{
+  margin: 0;
+}
+
+.priority-zone{
+  display: grid;
+  grid-template-columns: 54px 1fr auto;
+  gap: .8rem;
+  align-items: center;
+  padding: .8rem 0;
+  border-bottom: 1px solid rgba(255,255,255,.06);
+}
+
+.priority-zone:last-child{
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+
+.priority-zone__rank{
+  display: grid;
+  place-items: center;
+  width: 54px;
+  height: 54px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, rgba(87,214,181,.18), rgba(87,214,181,.05));
+  color: #b7ffef;
+  font-size: 1rem;
+  font-weight: 900;
+}
+
+.priority-zone__meta{
+  display: flex;
+  flex-direction: column;
+  gap: .2rem;
+}
+
+.priority-zone__meta span{
+  color: #93a8bf;
+  font-size: .9rem;
+}
+
+.dashboard-timeline{
+  display: flex;
+  flex-direction: column;
+  gap: .75rem;
+}
+
+.timeline-item{
+  display: grid;
+  grid-template-columns: 18px 1fr;
+  gap: .8rem;
+  align-items: start;
+}
+
+.timeline-item__dot{
+  width: 12px;
+  height: 12px;
+  margin-top: .35rem;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #7ce7ca, #34c6a0);
+  box-shadow: 0 0 0 6px rgba(87,214,181,.08);
+}
+
+.timeline-item__content{
+  display: flex;
+  flex-direction: column;
+  gap: .2rem;
+  padding-bottom: .75rem;
+  border-bottom: 1px solid rgba(255,255,255,.06);
+}
+
+.timeline-item__content span,
+.timeline-item__content small{
+  color: #93a8bf;
+}
+
+.dashboard-empty{
+  padding: .9rem 0;
+  color: #93a8bf;
+}
+
+.zone-card-status{
+  margin-top: .3rem;
+  margin-bottom: .55rem;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+  font-size: .72rem;
+}
+
+.zone-pill-list{
+  display: flex;
+  flex-wrap: wrap;
+  gap: .45rem;
+}
+
+.zone-pill{
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  padding: .35rem .7rem;
+  border-radius: 999px;
+  background: rgba(255,255,255,.06);
+  border: 1px solid rgba(255,255,255,.06);
+  color: #deebf8;
+  font-size: .82rem;
+}
+
+.zone-pill-more{
+  background: rgba(87,214,181,.1);
+  color: #b8ffec;
+}
+
+.zone-empty-state{
+  padding: .5rem 0;
+  color: #9fbeaf;
+}
+
+.toast-stack{
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  gap: .65rem;
+  width: min(360px, calc(100vw - 32px));
+}
+
+.toast{
+  transform: translateY(12px);
+  opacity: 0;
+  transition: transform .2s ease, opacity .2s ease;
+  padding: .9rem 1rem;
+  border-radius: 18px;
+  background: rgba(10, 20, 31, 0.95);
+  border: 1px solid rgba(255,255,255,.08);
+  box-shadow: 0 18px 36px rgba(0,0,0,.28);
+}
+
+.toast.is-visible{
+  transform: translateY(0);
+  opacity: 1;
+}
+
+.toast-success{ border-color: rgba(87,214,181,.34); }
+.toast-error{ border-color: rgba(244,91,105,.34); }
+
+.toast-title{
+  margin-bottom: .18rem;
+  color: #f7fbff;
+  font-weight: 800;
+}
+
+.toast-text{
+  color: #bcd0e5;
+  line-height: 1.4;
+}
+
+.info-panel{
+  position: fixed;
+  inset: 0;
+  z-index: 950;
+}
+
+.info-panel.hidden{
+  display: none !important;
+}
+
+.info-panel__backdrop{
+  position: absolute;
+  inset: 0;
+  background: rgba(3, 9, 16, 0.65);
+  backdrop-filter: blur(8px);
+}
+
+.info-panel__dialog{
+  position: relative;
+  width: min(680px, calc(100vw - 32px));
+  margin: 8vh auto 0;
+  padding: 1.15rem;
+  border-radius: 24px;
+  border: 1px solid rgba(255,255,255,.08);
+  background: linear-gradient(180deg, rgba(15,28,43,.98), rgba(10,19,30,.98));
+  box-shadow: 0 28px 60px rgba(0,0,0,.38);
+}
+
+.info-panel__head{
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: .9rem;
+}
+
+.info-panel__head h3{
+  margin: 0;
+}
+
+.info-panel__body{
+  display: flex;
+  flex-direction: column;
+  gap: .65rem;
+}
+
+.info-line{
+  padding: .8rem .9rem;
+  border-radius: 16px;
+  background: rgba(255,255,255,.04);
+  border: 1px solid rgba(255,255,255,.05);
+  color: #dbe8f5;
+}
+
+@media (max-width: 900px){
+  .dashboard-row{
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,774 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>LBTA • Suivi Bennes</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="icon" type="image/png" href="icons/icon-32.png">
+  <meta name="theme-color" content="#0f172a">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- Login -->
+<div class="login" id="login">
+  <div class="bg"></div>
+  <div class="overlay"></div>
+  <form class="panel" id="loginForm" autocomplete="off">
+    <h1>LBTA • Connexion</h1>
+    <div class="row">
+      <div class="col">
+        <label>Email</label>
+        <input id="email" type="email" placeholder="email@lbta.fr" required>
+      </div>
+      <div class="col">
+        <label>Mot de passe</label>
+        <input id="password" type="password" placeholder="Votre mot de passe" required>
+      </div>
+    </div>
+    <div class="line">
+      <div class="remember">
+        <div class="remember-row" id="rememberRow">
+          <input type="checkbox" id="remember" name="remember">
+          <label for="remember" class="remember-label">Se souvenir de moi</label>
+        </div>
+      </div>
+      <button class="btn primary" type="submit">Se connecter</button>
+    </div>
+    <div id="loginErr" class="err"></div>
+  </form>
+</div>
+
+<!-- App -->
+<div id="app" class="hidden">
+  <header class="topbar">
+    <span id="userBadge" class="badge"></span>
+    <span id="roleBadge" class="badge"></span>
+        <span id="netStatus" class="badge" style="margin-left:8px">ONLINE</span>
+
+    <div class="title">
+      <span>LBTA • Suivi Bennes — Bâtiment 1 (Bonneville)</span>
+      <span id="clock" class="clock">--:--:--</span>
+    </div>
+    <nav class="right">
+  <button class="tab active" data-view="tableau">Tableau</button>
+  <button class="tab" data-view="plan">Plan</button>
+  <button class="tab" data-view="ventes">Les Ventes</button>
+  <button class="tab" data-view="maintenance">Maintenance</button>
+  <button class="tab" data-view="lots">Lots</button>
+  <button class="tab" data-view="presence">Présence</button>
+  <button class="tab" data-view="conges">Congés opérateurs</button>
+
+  <button id="btnExport" class="tab">Exporter CSV</button>
+  <button class="btn" id="btnQrOnDemand">QR à la demande</button>
+  <button id="logout" class="btn danger">Déconnexion</button>
+</nav>
+
+
+  </header>
+
+  <main class="layout" id="layout">
+    <aside class="side" id="leftCol">
+      <!-- Actions rapides -->
+      <section class="card" id="quickCard">
+        <h2>Actions rapides</h2>
+        <div class="row">
+          <div class="col"><label>ID Benne</label><input id="benneId"></div>
+          <div class="col"><label>Emplacement (zone)</label><select id="zoneSelect"></select></div>
+        </div>
+        <div class="row">
+          <div class="col"><label>Produit</label><input id="produit" placeholder="ex: pain"></div>
+          <div class="col">
+            <label>Entrée pleine/vide</label>
+            <select id="entreePleine">
+              <option value="">—</option>
+              <option value="Pleine">Pleine</option>
+              <option value="Vide">Vide</option>
+            </select>
+          </div>
+        </div>
+        <div class="row">
+          <div class="col"><label>Date/heure d’entrée</label><input id="entreeDate" type="datetime-local"></div>
+        </div>
+        <div class="row">
+  <div class="col">
+    <label>Date / heure de dépôt</label>
+    <input id="depotDate" type="datetime-local">
+  </div>
+</div>
+
+        <div class="row">
+          <button id="btnEntree" class="btn primary">Entrée</button>
+          <button id="btnDepot" class="btn">Dépôt → zone</button>
+          <button id="btnSortie" class="btn danger">Sortie</button>
+          <button id="btnUndo" class="btn">Annuler dernier mouvement</button>
+        </div>
+        <div class="row" style="margin-top:.6rem">
+  <div class="col">
+    <label>QR Benne (scan = ouverture directe)</label>
+    <div id="qrBox" style="display:flex;gap:.7rem;align-items:center;flex-wrap:wrap">
+      <div id="qr" style="background:white;padding:10px;border-radius:12px"></div>
+      <div class="small" id="qrTxt" style="word-break:break-all;max-width:320px;opacity:.9"></div>
+    </div>
+  </div>
+</div>
+
+      </section>
+
+      <!-- Actives -->
+      <section class="card" id="activeCard">
+        <h2>Bennes présentes (actives)</h2>
+        <div class="row">
+          <div class="col"><input id="searchActive" placeholder="Rechercher (ID, produit, zone)"></div>
+          <button id="btnSearchActive" class="btn">Entrer</button>
+        </div>
+        <div id="activeList" class="small" style="margin-top:.6rem"></div>
+      </section>
+
+      <!-- Sortie -->
+      <section class="card" id="sortieCard">
+        <h2>Sortie</h2>
+        <div class="row">
+          <div class="col">
+            <label>Bennes actives</label>
+            <select id="activeSelect"></select>
+          </div>
+          <div class="col">
+            <label>Sortie pleine/vide</label>
+            <select id="sortiePleine">
+              <option value="">—</option>
+              <option value="Pleine">Pleine</option>
+              <option value="Vide">Vide</option>
+            </select>
+          </div>
+        </div>
+        <div class="row"><div class="col"><label>Date/heure de sortie</label><input id="sortieDate" type="datetime-local"></div></div>
+      </section>
+
+      <!-- Mouvements -->
+      <div class="card" id="logCard">
+  <h3>Derniers mouvements</h3>
+  <div id="logList" class="small"></div>
+</div>
+
+    </aside>
+
+    <!-- Vue Tableau -->
+    <section class="content" id="viewTableau">
+      <section class="card dashboard-hero" id="dashboardHero">
+        <div class="dashboard-intro">
+          <span class="section-kicker">Vue opérationnelle</span>
+          <h2>Tableau de pilotage des bennes</h2>
+          <p class="small" id="dashboardSubtitle">Suivi temps réel des zones, des mouvements et des priorités du site.</p>
+        </div>
+        <div class="dashboard-stats" id="dashboardStats"></div>
+      </section>
+
+      <section class="dashboard-row">
+        <div class="card dashboard-panel">
+          <div class="panel-head">
+            <div>
+              <span class="section-kicker">Tendance</span>
+              <h3>Zones prioritaires</h3>
+            </div>
+            <span class="badge" id="dashboardLoadBadge">Charge du site</span>
+          </div>
+          <div id="dashboardZones" class="dashboard-zone-list"></div>
+        </div>
+
+        <div class="card dashboard-panel">
+          <div class="panel-head">
+            <div>
+              <span class="section-kicker">Dernières actions</span>
+              <h3>Activité récente</h3>
+            </div>
+          </div>
+          <div id="dashboardTimeline" class="dashboard-timeline"></div>
+        </div>
+      </section>
+
+      <div id="zoneGrid" class="zones"></div>
+    </section>
+
+    <!-- Vue Plan -->
+<section class="content hidden" id="viewPlan">
+  <div class="row" style="margin:8px 0">
+    <button class="btn danger" id="btnUndoPlan" type="button">Supprimer dernier mouvement</button>
+  </div>
+
+  <div id="planWrap">
+    <svg id="planSvg" viewBox="0 0 1200 740" preserveAspectRatio="xMidYMid meet">
+
+  <!-- Contour bâtiment -->
+  <rect x="40" y="20" width="1120" height="700" rx="14" ry="14"
+        fill="#020617" stroke="#2b3d52" stroke-width="2"/>
+
+  <!-- Séparation gauche / droite -->
+  <line x1="640" y1="20" x2="640" y2="720"
+        stroke="#334155" stroke-dasharray="6,6"/>
+
+  <!-- Cours (devant le bâtiment) -->
+  <rect data-zone="Cours"
+        x="100" y="60" width="1000" height="80"
+        rx="10" ry="10"
+        fill="#0f2a18" stroke="#14532d" stroke-width="2"/>
+  <text x="600" y="110" text-anchor="middle"
+        fill="#e5f3ff" font-size="18">Cours</text>
+
+  <!-- Zone MATÉRIEL (grand rectangle centre gauche) -->
+  <rect x="260" y="180" width="520" height="240"
+        fill="none" stroke="#334155" stroke-width="1.5"/>
+  <text x="520" y="305" text-anchor="middle"
+        fill="#e5f3ff" font-size="16">MATÉRIEL</text>
+
+  <!-- ATELIER -->
+  <rect x="260" y="440" width="520" height="60"
+        fill="none" stroke="#334155" stroke-width="1.5"/>
+  <text x="520" y="475" text-anchor="middle"
+        fill="#e5f3ff" font-size="14">ATELIER</text>
+
+  <!-- Bennes atelier (ligne BQ / BP2 / BP1 / BO 2) -->
+  <g id="atelier-bennes" font-size="11" fill="#e5f3ff">
+    <rect data-zone="BQ"   x="280" y="452" width="90" height="26" rx="5" ry="5"
+          fill="#102a18" stroke="#14532d"/>
+    <text x="325" y="470" text-anchor="middle">BQ</text>
+
+    <rect data-zone="BP 2" x="380" y="452" width="90" height="26" rx="5" ry="5"
+          fill="#102a18" stroke="#14532d"/>
+    <text x="425" y="470" text-anchor="middle">BP 2</text>
+
+    <rect data-zone="BP 1" x="480" y="452" width="90" height="26" rx="5" ry="5"
+          fill="#102a18" stroke="#14532d"/>
+    <text x="525" y="470" text-anchor="middle">BP 1</text>
+
+    <rect data-zone="BO 2" x="580" y="452" width="90" height="26" rx="5" ry="5"
+          fill="#102a18" stroke="#14532d"/>
+    <text x="625" y="470" text-anchor="middle">BO 2</text>
+  </g>
+
+  <!-- BN – ligne sucre -->
+  <rect data-zone="BN – ligne sucre"
+        x="260" y="492" width="520" height="32"
+        rx="6" ry="6"
+        fill="#102a18" stroke="#14532d"/>
+  <text x="520" y="513" text-anchor="middle"
+        fill="#e5f3ff" font-size="12">BN – ligne sucre</text>
+
+  <!-- BM (au centre sous BN) -->
+  <rect data-zone="BM"
+        x="460" y="536" width="120" height="28"
+        rx="6" ry="6"
+        fill="#102a18" stroke="#14532d"/>
+  <text x="520" y="555" text-anchor="middle"
+        fill="#e5f3ff" font-size="12">BM</text>
+
+  <!-- Colonne BK / BJ / BI en bas gauche -->
+  <g id="gauche-bas" font-size="11" fill="#e5f3ff">
+    <rect data-zone="BK" x="260" y="580" width="80" height="26" rx="5" ry="5"
+          fill="#102a18" stroke="#14532d"/>
+    <text x="300" y="598" text-anchor="middle">BK</text>
+
+    <rect data-zone="BJ" x="260" y="614" width="80" height="26" rx="5" ry="5"
+          fill="#102a18" stroke="#14532d"/>
+    <text x="300" y="632" text-anchor="middle">BJ</text>
+
+    <rect data-zone="BI" x="260" y="648" width="80" height="26" rx="5" ry="5"
+          fill="#102a18" stroke="#14532d"/>
+    <text x="300" y="666" text-anchor="middle">BI</text>
+  </g>
+
+  <!-- Carton / Plastique / Frigo au centre bas -->
+  <g id="centre-bas" font-size="11" fill="#e5f3ff">
+    <rect data-zone="Carton" x="430" y="592" width="90" height="32" rx="6" ry="6"
+          fill="#102a18" stroke="#14532d"/>
+    <text x="475" y="612" text-anchor="middle">Carton</text>
+
+    <rect data-zone="Plastique" x="540" y="592" width="110" height="32" rx="6" ry="6"
+          fill="#102a18" stroke="#14532d"/>
+    <text x="595" y="612" text-anchor="middle">Plastique</text>
+
+    <rect data-zone="Frigo" x="670" y="582" width="80" height="60" rx="6" ry="6"
+          fill="#102a18" stroke="#14532d"/>
+    <text x="710" y="615" text-anchor="middle">Frigo</text>
+  </g>
+
+  <!-- Colonne droite BA → BH (zones de stockage) -->
+  <g id="droite-bennes" font-size="11" fill="#e5f3ff">
+    <!-- les traits horizontaux pour rappeler ton plan d'origine -->
+    <line x1="880" y1="210" x2="1030" y2="210" stroke="#334155"/>
+    <line x1="880" y1="250" x2="1030" y2="250" stroke="#334155"/>
+    <line x1="880" y1="290" x2="1030" y2="290" stroke="#334155"/>
+    <line x1="880" y1="330" x2="1030" y2="330" stroke="#334155"/>
+    <line x1="880" y1="370" x2="1030" y2="370" stroke="#334155"/>
+    <line x1="880" y1="410" x2="1030" y2="410" stroke="#334155"/>
+    <line x1="880" y1="450" x2="1030" y2="450" stroke="#334155"/>
+    <line x1="880" y1="490" x2="1030" y2="490" stroke="#334155"/>
+
+    <rect data-zone="BA" x="1035" y="195" width="55" height="24" rx="5" ry="5"
+          fill="#102a18" stroke="#14532d"/>
+    <text x="1062" y="212" text-anchor="middle">BA</text>
+
+    <rect data-zone="BB" x="1035" y="235" width="55" height="24" rx="5" ry="5"
+          fill="#102a18" stroke="#14532d"/>
+    <text x="1062" y="252" text-anchor="middle">BB</text>
+
+    <rect data-zone="BC" x="1035" y="275" width="55" height="24" rx="5" ry="5"
+          fill="#102a18" stroke="#14532d"/>
+    <text x="1062" y="292" text-anchor="middle">BC</text>
+
+    <rect data-zone="BD" x="1035" y="315" width="55" height="24" rx="5" ry="5"
+          fill="#102a18" stroke="#14532d"/>
+    <text x="1062" y="332" text-anchor="middle">BD</text>
+
+    <rect data-zone="BE" x="1035" y="355" width="55" height="24" rx="5" ry="5"
+          fill="#102a18" stroke="#14532d"/>
+    <text x="1062" y="372" text-anchor="middle">BE</text>
+
+    <rect data-zone="BF" x="1035" y="395" width="55" height="24" rx="5" ry="5"
+          fill="#102a18" stroke="#14532d"/>
+    <text x="1062" y="412" text-anchor="middle">BF</text>
+
+    <rect data-zone="BG" x="1035" y="435" width="55" height="24" rx="5" ry="5"
+          fill="#102a18" stroke="#14532d"/>
+    <text x="1062" y="452" text-anchor="middle">BG</text>
+
+    <rect data-zone="BH" x="1035" y="475" width="55" height="24" rx="5" ry="5"
+          fill="#102a18" stroke="#14532d"/>
+    <text x="1062" y="492" text-anchor="middle">BH</text>
+  </g>
+
+  <!-- Bloc Stockage Bio / Stockage Palettes (non cliquable) -->
+  <rect x="900" y="120" width="220" height="70" rx="8" ry="8"
+        fill="#0b2540" stroke="#1f4b6e"/>
+  <text x="1010" y="145" text-anchor="middle"
+        fill="#e5f3ff" font-size="12">Stockage Bio</text>
+  <text x="1010" y="162" text-anchor="middle"
+        fill="#e5f3ff" font-size="12">Stockage Palettes</text>
+
+  <!-- Vestiaires / Bureau / Outillage (zones info, pas data-zone) -->
+  <rect x="880" y="230" width="110" height="28" rx="4" ry="4"
+        fill="none" stroke="#334155"/>
+  <text x="935" y="249" text-anchor="middle"
+        fill="#e5f3ff" font-size="11">Vestiaires sanitaires</text>
+
+  <rect x="880" y="268" width="110" height="34" rx="4" ry="4"
+        fill="none" stroke="#334155"/>
+  <text x="935" y="289" text-anchor="middle"
+        fill="#e5f3ff" font-size="11">Bureau</text>
+
+  <rect x="880" y="312" width="110" height="120" rx="4" ry="4"
+        fill="none" stroke="#334155"/>
+  <text x="935" y="375" text-anchor="middle"
+        fill="#e5f3ff" font-size="11">OUTILLAGE</text>
+
+</svg>
+
+
+      </div>
+    </section>
+    <!-- Les Ventes -->
+    <section class="content hidden" id="viewVentes">
+      <section class="card">
+        <h2>Les Ventes – plan des bennes</h2>
+        <p class="small">
+          Clique sur le plan pour déposer une benne. Clique sur une pastille pour la modifier
+          ou la passer en sortie.
+        </p>
+      </section>
+
+      <div class="layout">
+        <!-- Colonne plan -->
+        <div class="content card" id="v_plan_card">
+          <h3>Plan du site Les Ventes</h3>
+          <div id="v_plan_wrap" style="position:relative;max-width:800px;margin:auto;">
+  <img id="v_plan_img"
+       src="Plan_ventes.PNG"
+       alt="Plan du site Les Ventes"
+       style="width:100%;border-radius:12px;border:1px solid #334155;">
+
+  <!-- Conteneur des marqueurs de bennes -->
+  <div id="v_markers"
+       style="position:absolute;top:0;left:0;width:100%;height:100%;pointer-events:none;">
+  </div>
+</div>
+
+        </div>
+
+        <!-- Colonne droite : liste + historique -->
+        <aside class="side">
+          <section class="card">
+            <h3>Bennes présentes sur Les Ventes</h3>
+            <div id="v_list"></div>
+          </section>
+
+          <section class="card">
+            <h3>Historique rapide</h3>
+            <div id="v_log"></div>
+          </section>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Maintenance -->
+    <section class="content hidden" id="viewMaint">
+      <section class="card">
+        <h2>Maintenance — interventions</h2>
+        <div class="row">
+          <div class="col"><label>ID benne</label><input id="m_id"></div>
+          <div class="col"><label>Nature</label><input id="m_nature" placeholder="ex: roue, soudure..."></div>
+        </div>
+        <div class="row" style="margin-top:.4rem">
+          <input id="m_files" class="file" type="file" accept="image/*" multiple>
+          <button id="m_start" class="btn primary">Démarrer réparation</button>
+          <button id="m_finish" class="btn danger">Marquer terminé</button>
+        </div>
+      </section>
+
+     <section class="card" id="mActiveCard">
+  <h2>Interventions en cours</h2>
+  <div id="m_active" class="row" style="gap:.9rem;flex-wrap:wrap"></div>
+</section>
+
+
+      <section class="card" id="mHistCard">
+  <h2>Historique interventions</h2>
+  <div class="row">
+    <div class="col"><input id="m_search" placeholder="Chercher benne / nature"></div>
+    <button id="m_search_btn" class="btn">Entrer</button>
+  </div>
+  <div id="m_hist" class="row" style="gap:.9rem;flex-wrap:wrap;margin-top:.6rem"></div>
+</section>
+
+    </section>
+<section class="content hidden" id="viewLots">
+  <div class="card">
+    <h2>Lots</h2>
+
+    <div class="row" style="gap:.6rem; flex-wrap:wrap">
+      <input id="lotSearch" class="col"
+             placeholder="Rechercher (lot, produit, benne, ERP, date…)" />
+      <button id="lotRefresh" class="btn">Rafraîchir</button>
+    </div>
+
+    <div class="row" style="gap:.6rem; flex-wrap:wrap; margin-top:.5rem; align-items:flex-end">
+  <div class="col">
+    <label>Date début</label>
+    <input id="lotDateFrom" type="date" />
+  </div>
+
+  <div class="col">
+    <label>Date fin</label>
+    <input id="lotDateTo" type="date" />
+  </div>
+
+  <div style="display:flex;gap:.6rem;align-items:flex-end">
+    <button id="lotClearFilters" class="btn">Effacer filtres</button>
+  </div>
+</div>
+
+
+    <div id="lotsList" class="small" style="margin-top:.8rem"></div>
+  </div>
+</section>
+
+    <!-- Présence -->
+    <section id="viewPresence" class="content hidden presence">
+      <section class="card">
+        <h2>Présence (semaine <span id="p_weeknum"></span>)</h2>
+        <div class="row" style="align-items:flex-end">
+          <div class="col" style="max-width:220px">
+            <label>Semaine (ISO)</label>
+            <input id="p_week_input" type="week">
+          </div>
+          <button id="p_prev" class="btn">⟨ Semaine -1</button>
+          <button id="p_next" class="btn">Semaine +1 ⟩</button>
+          <div class="col" style="max-width:280px">
+            <label>Employé à ajouter</label>
+            <div class="line">
+              <input id="p_add_name" type="text" placeholder="Nom Prénom">
+              <button id="p_add_btn" class="btn">Ajouter</button>
+            </div>
+          </div>
+          <button id="p_reset_emps" class="btn danger" title="Réinitialiser la liste aux noms par défaut">Réinit. employés</button>
+        </div>
+
+        <div id="p_dates" class="badge" style="margin:.6rem 0"></div>
+
+        <div id="p_controls" class="row" style="gap:.6rem;flex-wrap:wrap;margin:.6rem 0">
+          <span style="font-weight:700">Tous présents :</span>
+          <button class="btn" data-day="0">Lun</button>
+          <button class="btn" data-day="1">Mar</button>
+          <button class="btn" data-day="2">Mer</button>
+          <button class="btn" data-day="3">Jeu</button>
+          <button class="btn" data-day="4">Ven</button>
+          <button class="btn danger" id="p_clear_week">Tout décocher (semaine)</button>
+        </div>
+
+        <div id="p_table_wrap" class="tablewrap"></div>
+
+        <div class="row" style="margin-top:.8rem;gap:.6rem;flex-wrap:wrap">
+  <button id="p_save" class="btn primary">Enregistrer</button>
+  <div id="p_saved" class="badge" style="display:none">Sauvegardé ✓</div>
+</div>
+
+        
+
+      </section>
+
+      <section class="card">
+        <h2>Historique des semaines saisies</h2>
+        <div id="p_history" class="row" style="gap:.6rem;flex-wrap:wrap"></div>
+        <div id="p_history_view" style="margin-top:.8rem"></div>
+        <div class="card" id="p_bottom_tools">
+  <h2>Outils (bas de page)</h2>
+  <div class="row" style="align-items:flex-end;gap:.6rem;flex-wrap:wrap">
+    <div class="col" style="max-width:220px">
+      <label>Semaine (ISO)</label>
+      <input id="p_week_input_bottom" type="week">
+    </div>
+    <button id="p_prev_bottom" class="btn">⟨ Semaine -1</button>
+    <button id="p_next_bottom" class="btn">Semaine +1 ⟩</button>
+
+    <button id="p_export_bottom" class="btn">Exporter CSV (semaine)</button>
+    <button id="p_print_bottom" class="btn">Imprimer (semaine)</button>
+    <button id="p_delete_week_bottom" class="btn danger" type="button">
+      Supprimer la semaine sélectionnée
+    </button>
+  </div>
+</div>
+
+      </section>
+    </section>
+
+    <!-- Congés opérateurs -->
+    <section id="viewConges" class="content hidden conges">
+      <section class="card">
+        <h2 style="margin-bottom:.6rem">Gestion des congés opérateurs</h2>
+        <div class="row" style="align-items:flex-end">
+          <div class="col">
+            <label>Nom</label>
+            <input id="cg_nom" type="text" placeholder="Nom" autocomplete="off">
+          </div>
+          <div class="col">
+            <label>Prénom</label>
+            <input id="cg_prenom" type="text" placeholder="Prénom" autocomplete="off">
+          </div>
+          <div class="col">
+            <label>Début du congé</label>
+            <input id="cg_debut" type="date">
+          </div>
+          <div class="col">
+            <label>Fin du congé</label>
+            <input id="cg_fin" type="date">
+          </div>
+        </div>
+        <div class="row" style="align-items:flex-end">
+          <div class="col">
+            <label>Photo de la feuille de congé</label>
+            <input id="cg_photo" type="file" accept="image/*" capture="environment">
+          </div>
+          <button id="cg_add" type="button" class="btn primary">Ajouter le congé</button>
+        </div>
+        <div class="err" id="cg_err"></div>
+        <div id="cg_dbg" class="small" style="opacity:.8;margin-top:.25rem"></div>
+      </section>
+
+     <section class="card" id="cgArchCard">
+  <h2>Archives des congés saisis</h2>
+  <div id="cg_archive"></div>
+</section>
+
+
+    </section>
+  </main>
+</div>
+
+<!-- Modal preview -->
+<div id="imgModal" class="modal hidden" style="display:none">
+  <img id="imgModalPic" alt="photo">
+  <div id="imgModalClose" class="badge" style="position:fixed;top:16px;right:16px;cursor:pointer">Fermer</div>
+</div>
+
+<div id="toastStack" class="toast-stack" aria-live="polite" aria-atomic="true"></div>
+
+<div id="infoPanel" class="info-panel hidden" aria-hidden="true">
+  <div class="info-panel__backdrop" data-close-info="1"></div>
+  <div class="info-panel__dialog">
+    <div class="info-panel__head">
+      <div>
+        <span class="section-kicker" id="infoPanelKicker">Détail</span>
+        <h3 id="infoPanelTitle">Information</h3>
+      </div>
+      <button type="button" class="btn" id="infoPanelClose">Fermer</button>
+    </div>
+    <div id="infoPanelBody" class="info-panel__body"></div>
+  </div>
+</div>
+
+<!-- Supabase d'abord -->
+<script src="https://unpkg.com/@supabase/supabase-js@2"></script>
+<script>
+(function(){
+  const SUPABASE_URL  = 'https://pctdksthknhzxltoauul.supabase.co';
+  const SUPABASE_ANON = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InBjdGRrc3Roa25oenhsdG9hdXVsIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjIxMjQyNzIsImV4cCI6MjA3NzcwMDI3Mn0.9llYspzlFKgExzv_BN9FG5_kuAPI7_fuOkbm54C5z1o';
+
+  try {
+    // Si le script CDN Supabase a chargé
+    if (typeof supabase !== "undefined") {
+      window.supabase = supabase.createClient(SUPABASE_URL, SUPABASE_ANON);
+      console.log("Supabase prêt ✅");
+    } 
+    else {
+      // CDN non chargé (offline ou bloqué)
+      console.warn("Supabase JS non chargé (offline ?), mode local activé");
+      window.supabase = null;
+    }
+  } catch (e) {
+    console.warn("Erreur init Supabase, mode offline only", e);
+    window.supabase = null;
+  }
+})();
+</script>
+
+
+<!-- Puis tes scripts -->
+<script src="qrcode.min.js" defer></script>
+<script src="lbta-shared.js" defer></script>
+<script src="app.js?v=20251208a" defer></script>
+<script src="conges.js?v=20251208a" defer></script>
+
+  <script>
+  // Enregistre le service worker pour l'offline
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', function () {
+      navigator.serviceWorker.register('/service-worker.js')
+        .then(function (reg) {
+          console.log('✅ Service worker enregistré', reg.scope);
+        })
+        .catch(function (err) {
+          console.warn('❌ Service worker erreur', err);
+        });
+    });
+  }
+</script>
+ <!-- ===== MODAL QR (impression étiquettes) — UNIQUE ===== -->
+<div id="qrModal" class="modal hidden" style="display:none">
+  <div class="qrbox">
+    <div class="qrhead">
+      <div>
+        <div class="qtitle">Imprimer QR — Benne <span id="qr_benne_id">--</span></div>
+        <div class="qsub" id="qr_benne_desc">--</div>
+      </div>
+      <button id="qrClose" class="btn" type="button">Fermer</button>
+    </div>
+
+    <div class="qrgrid">
+      <div class="qrcard">
+        <label>Quantité d’étiquettes</label>
+        <input id="qr_qty" type="number" min="1" value="1">
+
+        <label style="margin-top:.6rem">Info / Note (optionnel)</label>
+        <input id="qr_note" type="text" placeholder="ex: Lot 123, camion X, etc.">
+
+        <div class="row" style="margin-top:.6rem">
+          <div class="col">
+            <label>Taille QR (px)</label>
+            <input id="qr_size" type="number" min="120" max="360" value="180">
+          </div>
+          <div class="col">
+            <label>Ajouter date/heure</label>
+            <select id="qr_add_ts">
+              <option value="1" selected>Oui</option>
+              <option value="0">Non</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="row" style="margin-top:.8rem;gap:.6rem">
+          <button id="qrPreviewBtn" class="btn" type="button">Prévisualiser</button>
+          <button id="qrPrintBtn" class="btn primary" type="button">Imprimer</button>
+        </div>
+
+        <div class="small" style="margin-top:.6rem;opacity:.9">
+          Astuce : imprime en “taille réelle” (100%) pour avoir des QR nets.
+        </div>
+      </div>
+
+      <div class="qrcard">
+        <div class="small" style="margin-bottom:.4rem">Aperçu</div>
+        <div id="qrPreview" class="qrpreview"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+  <!-- ===================== QR GENERATOR MODAL (NEW) ===================== -->
+<div id="qrGenModal" class="hidden" style="
+  position:fixed; inset:0; display:none; align-items:center; justify-content:center;
+  background:rgba(0,0,0,.65); z-index:999999;">
+  <div style="
+    width:min(720px,92vw); background:#0b1220; color:#fff; border-radius:18px;
+    box-shadow:0 30px 80px rgba(0,0,0,.6); overflow:hidden; font-family:system-ui;">
+    <div style="display:flex;justify-content:space-between;align-items:center;padding:12px 14px;background:rgba(255,255,255,0.06)">
+      <div style="font-weight:800">QR Code – Générateur</div>
+      <button id="qrGenClose" class="btn" style="padding:6px 10px;border-radius:10px">Fermer</button>
+    </div>
+
+    <div style="padding:14px; display:grid; grid-template-columns: 1fr 1fr; gap:12px;">
+      <div>
+        <div class="small" style="opacity:.85;margin-bottom:6px">ID benne</div>
+        <input id="qrGen_id" type="text" placeholder="Ex: B123" style="width:100%;padding:10px;border-radius:12px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.06);color:#fff">
+      </div>
+
+      <div>
+        <div class="small" style="opacity:.85;margin-bottom:6px">Zone</div>
+        <input id="qrGen_zone" type="text" placeholder="Ex: BA / Cours" style="width:100%;padding:10px;border-radius:12px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.06);color:#fff">
+      </div>
+
+      <div>
+        <div class="small" style="opacity:.85;margin-bottom:6px">Produit</div>
+        <input id="qrGen_produit" type="text" placeholder="Ex: cacao, pain..." style="width:100%;padding:10px;border-radius:12px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.06);color:#fff">
+      </div>
+
+      <div>
+        <div class="small" style="opacity:.85;margin-bottom:6px">N° de lot</div>
+        <input id="qrGen_lot" type="text" placeholder="Ex: LOT-20260113-0001" style="width:100%;padding:10px;border-radius:12px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.06);color:#fff">
+      </div>
+
+      <div style="grid-column:1 / -1">
+        <div class="small" style="opacity:.85;margin-bottom:6px">Note (optionnel)</div>
+        <input id="qrGen_note" type="text" placeholder="Ex: à laver / client X..." style="width:100%;padding:10px;border-radius:12px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.06);color:#fff">
+      </div>
+
+      <div>
+        <div class="small" style="opacity:.85;margin-bottom:6px">Quantité</div>
+        <input id="qrGen_qty" type="number" min="1" value="1" style="width:100%;padding:10px;border-radius:12px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.06);color:#fff">
+      </div>
+
+      <div>
+        <div class="small" style="opacity:.85;margin-bottom:6px">Taille QR (px)</div>
+        <input id="qrGen_size" type="number" min="120" max="360" value="180" style="width:100%;padding:10px;border-radius:12px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.06);color:#fff">
+      </div>
+
+      <div style="display:flex;align-items:center;gap:10px">
+        <input id="qrGen_addTs" type="checkbox" checked>
+        <label for="qrGen_addTs" class="small" style="opacity:.9">Ajouter un UID + timestamp unique par étiquette</label>
+      </div>
+
+      <div style="display:flex;gap:10px;justify-content:flex-end">
+   
+        <button id="qrGenPrintBtn" class="btn primary">Imprimer</button>
+      </div>
+
+      <div style="grid-column:1 / -1; padding-top:8px">
+        <div class="small" style="opacity:.8;margin-bottom:6px">Aperçu QR</div>
+        <div id="qrGenPreview" style="display:flex;justify-content:center;align-items:center;min-height:220px;background:rgba(255,255,255,.04);border:1px dashed rgba(255,255,255,.18);border-radius:14px"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>
